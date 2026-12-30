@@ -1,0 +1,3401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파이썬 배움터</title>
+<meta name="claude:search" content="브라우저에서 파이썬 코드를 직접 고치고 실행하며 배우는 한국어 학습 사이트입니다. 초보자를 위한 자세한 설명을 왼쪽에서 읽고 오른쪽 코드 창에서 바로 실행하며, 19개 장마다 확인 퀴즈와 자동 채점 연습문제가 있습니다. 짙은 회색과 밝은 오렌지색의 작업 공간형 화면입니다. Interactive Python tutorial for beginners in Korean, with an in-browser code editor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 색을 바꾸려면 아래 값만 고치면 됩니다 */
+:root{--ink:#20262e;--sub:#59636f;--line:#d9dee4;--bg:#fff;--page:#f1f3f5;--dark:#20262e;--code:#1b2027;--bar:#262d36;
+--main:#ffb469;--fill:#ff9f47;--acc:#ad4600;--tint:#fff4e8;--red:#c4160f;
+--k:#b3261e;--f:#1d4ed8;--n:#8a4b00;--s:#17683f;--c:#59636f;
+--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-padding:76px 0 90px}
+body{color-scheme:light;margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{line-height:1.35;margin:0;font-weight:700}
+p{margin:0 0 12px;max-width:44em}
+code{font:.9em var(--mono);background:#eef1f4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+button,.btn{font:600 16px/1.2 var(--sans);min-height:44px;padding:8px 18px;border:1px solid #aab2bd;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--ink)}button:disabled{cursor:default}
+.main{background:var(--main);border-color:var(--main)}.main:hover{background:var(--fill)}
+:focus-visible{outline:3px solid var(--fill);outline-offset:2px}[tabindex]:focus-visible{outline-offset:-3px}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:15px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;flex:none;height:60px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,2.4vw,40px)}
+#top a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#brand{font-weight:700;font-size:18px}#top nav{display:flex;gap:28px;font-weight:500}#top nav a{box-shadow:none}#top nav a[aria-current]{box-shadow:inset 0 -3px var(--fill)}
+#menuBtn{display:none;background:none;color:#fff;border-color:#66717e}
+#side{display:none;position:fixed;inset:60px 0 0;z-index:15;background:#fff;overflow-y:auto;padding:8px 16px 40px}#side.open{display:block}
+#side h2{font-size:15px;color:var(--sub);font-weight:600;padding:16px 12px 4px}
+#side a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border-radius:8px;color:inherit;text-decoration:none}#side a[aria-current]{background:var(--tint);color:var(--acc);font-weight:600}#side small{color:var(--acc);font-size:14px}
+@media(max-width:959px){#menuBtn{display:inline-flex}#top nav{display:none}}
+</style>
+<header id="top"><a id="brand" href="#home">파이썬 배움터</a><nav aria-label="주 메뉴"><a href="#home">학습 목록</a><a href="#playground">자유 연습장</a></nav><button id="menuBtn" aria-expanded="false" aria-controls="side">메뉴</button></header>
+<nav id="side" aria-label="학습 메뉴"></nav>
+
+<style>
+#view{outline:0;display:block}
+#home{background:var(--page);min-height:calc(100vh - 60px);padding:36px max(clamp(16px,3.4vw,40px),calc(50vw - 620px)) 56px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+#home h1{font-size:32px}.sub{color:var(--sub);margin:4px 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px 22px;margin-bottom:16px}.card h2{font-size:15px;font-weight:500;color:var(--sub)}.big{font-size:24px;font-weight:700;line-height:1.4;margin:2px 0 8px}.card .btn{width:100%;min-height:50px;margin-top:6px}
+.bar{display:block;height:8px;border-radius:4px;background:#e3e8ec;overflow:hidden}.bar i{display:block;height:100%;background:var(--fill)}
+.ttl{font-size:20px;margin:8px 0 16px}
+.list{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 180px 80px 20px;gap:20px;align-items:center;min-height:72px;padding:0 22px}summary::-webkit-details-marker{display:none}summary b{font-size:18px;font-weight:600}
+summary svg{color:var(--sub)}[open]>summary svg{transform:rotate(180deg)}summary:focus-visible{outline-offset:-3px}
+.ct{font-size:15px;color:var(--sub)}summary .ct{text-align:right}
+details a{display:grid;grid-template-columns:26px minmax(0,1fr) 80px 110px 70px;gap:14px;align-items:center;min-height:58px;padding:6px 22px 6px 34px;border-top:1px solid var(--line);background:#f8f9fa;color:inherit;text-decoration:none}
+details a:hover{background:#fff}details a.now{background:var(--tint);font-weight:600}.no{color:var(--sub)}.st{text-align:right;font-size:15px;font-weight:600;color:var(--sub)}.st.on{color:var(--acc)}
+@media(max-width:959px){#home{display:block}#home>div+div{margin-top:32px}}
+@media(max-width:600px){#home{padding-top:22px}#home h1{font-size:28px}summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;padding:0 16px;min-height:64px}summary .bar{display:none}details a{grid-template-columns:22px auto 1fr auto;gap:0 10px;padding:9px 16px}.nm{grid-column:2/4}details a .ct{grid-row:2;font-size:14px}details a .ct:nth-of-type(3){grid-column:2}details a .ct:nth-of-type(4){grid-column:3}.st{grid-column:4;grid-row:1}}
+
+.split{height:100%;min-height:520px;display:flex;flex-direction:column}.split #view{flex:1;min-height:0;display:flex;flex-direction:column}
+.les{max-width:820px;margin:auto}.split .les{max-width:none;margin:0;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:minmax(0,1fr)}
+.left{padding:28px clamp(16px,3.4vw,40px) 40px;outline-offset:-3px}.split .left{overflow-y:auto}
+.eye{color:var(--acc);font-weight:500;margin:0;font-size:15px}
+.left h1{font-size:clamp(28px,3.4vw,34px);margin-bottom:12px}.lead{font-size:17px}
+.left section{margin-top:36px}.left h2{font-size:22px;margin-bottom:8px}.left h3{font-size:18px;margin-bottom:6px}
+.ls{margin:0 0 14px;padding-left:24px;max-width:44em}.ls li{margin-bottom:6px;padding-left:2px}ol.ls li::marker{color:var(--acc);font-weight:600}
+.tip{background:#eef3f7;border-radius:8px;padding:12px 16px;margin:14px 0;max-width:46em}.tip strong{margin-right:4px}
+.toc{border:1px solid var(--line);border-radius:8px;padding:14px 18px 10px;margin:18px 0 0}.toc ol{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:0 14px}.toc button{border:0;background:none;padding:4px 0;min-height:40px;font-weight:500;text-align:left;justify-content:flex-start;color:var(--acc);line-height:1.4}@media(hover:hover){.toc button:hover{color:var(--ink);text-decoration:none}}.toc code{background:none;padding:0}
+@media(max-width:600px){.scroll table{font-size:14px}.scroll td,.scroll th{padding-right:8px}}@media(max-width:380px){.scroll table{font-size:13px}}
+.box b{white-space:pre}
+.left h2{scroll-margin-top:16px;outline:0}
+.snip{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0 18px;background:#f7f8fa}.snip.on{border-color:var(--fill);box-shadow:0 0 0 1px var(--fill)}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 6px 4px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:15px;color:var(--sub);font-weight:500}.sh button{font-size:15px;padding:6px 12px}.snip.on .sh button{background:var(--tint);border-color:var(--fill);color:var(--acc)}
+pre{margin:0;overflow-x:auto;font:15px/1.7 var(--mono)}.snip pre{padding:14px 16px}
+.k{color:var(--k)}.s{color:var(--s)}.f{color:var(--f)}.c{color:var(--c)}.n{color:var(--n)}
+.box{display:flex;flex-wrap:wrap;gap:6px 4px;margin:14px 0;font:15px/1.4 var(--mono);text-align:center}.box div{min-width:56px}.box b{display:block;border:1px solid #8b94a1;padding:9px 10px;border-radius:6px;font-weight:500}.box span{color:var(--sub);font-size:14px}
+.scroll{overflow-x:auto;margin:12px 0 18px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;border-bottom-color:#8b94a1}
+.warn{background:var(--tint);padding:16px 18px;border-radius:8px}.warn p{margin:4px 0 0}
+.q{padding:14px 0}.q>p{font-weight:500}.q>pre,.sol pre{background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.opts{display:grid;gap:8px}.opts button{justify-content:flex-start;text-align:left;font-weight:500;line-height:1.5;min-height:48px;border-color:var(--line);gap:12px}.opts span{white-space:pre-wrap}.opts i{flex:none;width:20px;height:20px;border:1.5px solid #8b94a1;border-radius:50%}
+.opts .good{border-color:var(--acc);background:var(--tint)}.good i{border:6px solid var(--acc)}.opts .bad{border-color:var(--red);color:var(--red);text-decoration:line-through}.opts :disabled:not(.bad){color:var(--sub)}
+.fb{margin:10px 0 0}.good-t{color:var(--acc);font-weight:700}.good-t::before{content:"✓ "}.bad-t{color:var(--red);font-weight:700}
+.ex{padding:18px 0 8px}.ex+.ex{border-top:1px solid var(--line)}.ps{color:var(--acc);font-size:15px}.hint,.sol{margin-top:12px;padding:12px 16px;background:#f7f8fa;border-radius:8px}.hint p{margin:0}.sol pre{background:#fff;margin:0}
+.foot{position:sticky;bottom:0;z-index:5;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,2.4vw,40px) calc(12px + env(safe-area-inset-bottom,0px))}
+.foot .btn{min-height:50px;min-width:180px}.foot em{font-style:normal}#prog{font-size:15px;color:var(--sub);text-align:center;line-height:1.4}#prog b{display:block;font-weight:600;color:var(--ink)}
+@media(max-width:600px){.foot .btn{min-width:0;flex:1}.foot em,#prog{display:none}}
+
+.ed{--k:#ff9d9d;--f:#8fc4ff;--n:#f3c77b;--s:#9ddcae;--c:#aeb7c2;background:var(--code);color:#e8ebef;border-radius:8px;overflow:hidden;margin:12px 0 20px}
+.right{min-height:0}.right .ed{height:100%;margin:0;border-radius:0;display:flex;flex-direction:column}
+.tools{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:6px 8px 6px 16px;background:var(--bar);border-bottom:1px solid #38414c}
+.lb{font-size:15px;color:#c3cad3;font-weight:500}.bt{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.tools button{background:none;border-color:transparent;color:#c3cad3;font-size:15px;font-weight:500;padding:8px 12px;border-radius:6px}.tools button:hover{border-color:#66717e}
+.tools .check{border-color:var(--main);color:var(--main);font-weight:600}.tools .run,.tools .stop{background:var(--main);color:var(--ink);font-weight:600;padding:8px 18px;gap:8px}.tools .run:hover{background:var(--fill)}.tools button:disabled{opacity:.5}
+#pick{flex:1 1 190px;max-width:340px;min-height:44px;font:500 16px var(--sans);background:#1b2027;color:#fff;border:1px solid #66717e;border-radius:6px;padding:0 10px}
+.code{display:grid;grid-template-columns:44px minmax(0,1fr)}.right .code{flex:1 1 0;min-height:120px;overflow-y:auto;grid-template-rows:1fr}#play .code{min-height:280px}
+.nums{padding:14px 0;text-align:right;color:#8d97a3;font:15px/1.7 var(--mono);white-space:pre;user-select:none}
+.sc{overflow-x:auto;display:grid;overscroll-behavior-x:contain}
+.sc pre,.sc textarea{grid-area:1/1;margin:0;padding:14px 16px;border:0;font:15px/1.7 var(--mono);white-space:pre;letter-spacing:0;word-break:normal;overflow-wrap:normal}
+.sc pre{pointer-events:none;min-width:max-content;overflow:visible}.sc textarea{width:100%;height:100%;resize:none;overflow:hidden;background:transparent;color:transparent;caret-color:#fff;outline-offset:-3px}.sc textarea::selection{background:#4b6a8f}
+.keys{display:none;gap:6px;overflow-x:auto;padding:6px 8px;background:var(--bar);border-top:1px solid #38414c;flex:none}.keys button{flex:none;min-width:44px;padding:4px 12px;background:#38414c;border:0;color:#fff;font:500 16px var(--mono)}
+@media(pointer:coarse){.keys{display:flex}.nums,.sc pre,.sc textarea{font-size:16px}}
+.out{background:var(--bar);border-top:1px solid #38414c;font:15px/1.7 var(--mono);padding:12px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-height:440px;overflow-y:auto}
+.right .out,.right .out[hidden]{display:block!important;flex:none;height:32%;min-height:120px}.right .out:empty::before{content:"실행하면 결과가 여기에 나옵니다.";color:#aeb7c2}
+.right .ed:has(.res) .out:empty{display:none!important}
+.out .hd{color:#aeb7c2;font:500 14px/1.7 var(--sans);display:block}.out .u{color:#ffb469}.out .e{color:#ff9d9d}.out .m{color:#c3cad3}
+.out form{display:flex;gap:8px;margin-top:6px}.out input{flex:1;font:16px var(--mono);min-height:44px;background:#1b2027;color:#fff;border:2px solid var(--main);border-radius:6px;padding:4px 10px}.out form button{background:var(--main);border-color:var(--main)}
+.res{background:#fff;color:var(--ink);padding:14px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px}.right .more{flex:none;max-height:46%;overflow-y:auto}.right .res{border:0;border-radius:0}.res p{margin:0}
+.res dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 0}.res dt{color:var(--sub)}.res dd{margin:0}.res dd pre{background:#f1f3f5;border-radius:6px;padding:6px 10px}
+#play{max-width:1010px;margin:auto;padding:32px clamp(16px,3.4vw,40px) 56px}#play h1{font-size:32px;margin-bottom:8px}
+</style>
+<main id="view" tabindex="-1"><div id="home"><div><h1>파이썬 기초</h1><p class="sub">설명을 읽고, 코드를 고쳐 바로 실행하며 배웁니다.</p></div></div></main>
+
+<!-- 학습 내용: 이 텍스트만 고치면 사이트 내용이 바뀝니다.
+@@ 주소|제목|짧은 이름|단계(1~4)   > 소개   ## 소제목   [box] 위:값:아래   [tip] 알아 두기   #. 번호 목록   * 점 목록   !! 자주 하는 실수
+?? 퀴즈  - 오답  + 정답  = 해설    %% 연습문제  힌트: …  ```start ```sol ```case ```must ```file 이름 -->
+<script type="text/plain" id="content">
+@@ intro|파이썬이란?|파이썬이란?|1
+> 파이썬(Python)은 컴퓨터에게 일을 시킬 때 쓰는 언어입니다. 프로그래밍이 처음이어도 괜찮습니다. 이 장에서는 파이썬이 무엇인지 알아보고, 첫 코드를 직접 실행해 봅니다.
+## 프로그래밍이란 무엇인가요?
+컴퓨터는 계산이 아주 빠르지만, 스스로 무엇을 할지 정하지는 못합니다. 그래서 사람이 할 일을 순서대로 적어 주어야 합니다. 이렇게 적은 글을 **코드** 또는 **프로그램**이라고 하고, 코드를 적는 일을 **프로그래밍**이라고 합니다.
+요리법을 떠올리면 쉽습니다. "물을 끓인다 → 면을 넣는다 → 3분 기다린다"처럼 순서가 정해져 있고, 순서가 바뀌면 결과도 달라집니다. 코드도 똑같이 **위에서 아래로 한 줄씩** 실행됩니다.
+사람끼리 한국어나 영어로 대화하듯, 컴퓨터에게 말할 때 쓰는 언어가 프로그래밍 언어입니다. 파이썬은 그중에서도 문법이 간단하고 영어 문장과 비슷해, 처음 배우는 언어로 널리 쓰입니다.
+## 파이썬은 어디에 쓰이나요?
+파이썬은 1991년 네덜란드의 프로그래머 귀도 반 로섬(Guido van Rossum)이 공개했습니다. 다른 사람이 만들어 둔 기능 묶음인 **라이브러리**를 쉽게 가져다 쓸 수 있어서 여러 분야에서 사용합니다.
+|분야|하는 일|대표 라이브러리|
+|데이터 분석|표 데이터를 정리하고 그래프로 표현|pandas, matplotlib|
+|인공지능|모델을 학습시키고 예측|scikit-learn, PyTorch|
+|웹 개발|웹 서비스의 서버 기능 구현|Django, Flask|
+|업무 자동화|반복되는 파일·문서 작업 처리|openpyxl|
+라이브러리 이름은 지금 외우지 않아도 됩니다. "파이썬 하나로 이런 일들을 할 수 있구나" 정도만 알아 두세요.
+## 첫 번째 코드 실행하기
+프로그래밍을 배울 때 가장 먼저 해 보는 일은 화면에 인사말을 보여 주는 것입니다. 아래 코드를 코드 창에서 열고 **실행** 버튼을 눌러 보세요.
+```py
+# 화면에 "Hello, Python!"이라는 문자열을 출력합니다.
+print("Hello, Python!")
+```
+코드를 부분으로 나누어 보면 다음과 같습니다.
+* `print`: 화면에 보여 주라는 명령입니다. '인쇄하다'라는 뜻이지만 종이가 아니라 화면에 나타납니다.
+* `( )`: 괄호 안에 화면에 보여 줄 내용을 넣습니다. 여는 괄호와 닫는 괄호는 항상 짝을 맞춥니다.
+* `" "`: 따옴표로 감싼 부분은 글자라는 표시입니다. 이런 글자 값을 **문자열**이라고 합니다.
+[tip] 화면에 따옴표는 나타나지 않습니다. 따옴표는 "여기부터 여기까지가 글자"라고 파이썬에게 알려 주는 기호일 뿐입니다. 작은따옴표(')를 써도 결과는 같습니다.
+## 글자와 숫자는 다르게 씁니다
+글자는 따옴표로 감싸고, 숫자는 따옴표 없이 씁니다. 숫자를 따옴표 없이 쓰면 계산도 할 수 있습니다.
+```py
+print("안녕하세요!")
+print("파이썬을 시작합니다.")
+print(10 + 20)
+print("10 + 20")
+```
+#. 첫째 줄과 둘째 줄은 따옴표 안의 글자를 그대로 보여 줍니다.
+#. 셋째 줄 `print(10 + 20)`은 먼저 10과 20을 더한 뒤 결과인 `30`을 보여 줍니다.
+#. 넷째 줄은 따옴표가 있으므로 계산하지 않고 `10 + 20`이라는 글자를 그대로 보여 줍니다.
+`print()`를 한 번 쓸 때마다 줄이 바뀐다는 점도 확인해 보세요.
+## 주석: 사람을 위한 메모
+`#` 뒤에 적은 내용은 파이썬이 읽지 않고 건너뜁니다. 이것을 **주석**이라고 합니다. 이 코드가 무슨 일을 하는지 메모해 두면, 며칠 뒤에 다시 보아도 쉽게 이해할 수 있습니다.
+```py
+# 이 줄은 실행되지 않습니다.
+print("실행됩니다.")  # 코드 뒤에도 쓸 수 있습니다.
+# print("앞에 #을 붙이면 잠시 꺼 둘 수 있습니다.")
+```
+마지막 줄처럼 코드 앞에 `#`을 붙이면 지우지 않고도 잠시 실행되지 않게 할 수 있습니다. `#`을 지우고 다시 실행해 보세요.
+## 오류가 나도 괜찮습니다
+코드를 배우다 보면 빨간 오류 메시지를 자주 만납니다. 컴퓨터가 고장 난 것이 아니라, "이 부분을 이해하지 못했습니다"라고 알려 주는 것입니다. 아래 코드는 일부러 틀리게 적었습니다. 실행해서 메시지를 읽고, 고쳐서 다시 실행해 보세요.
+```py error
+print("안녕하세요!)
+```
+따옴표를 닫지 않았기 때문에 오류가 났습니다. `!` 뒤에 `"`를 넣으면 해결됩니다.
+!! 파이썬은 대문자와 소문자를 구별합니다. `Print("안녕")`은 오류가 납니다. 또 줄 앞에 이유 없이 빈칸을 넣으면 `IndentationError`가 발생합니다. 처음에는 **소문자인지, 괄호와 따옴표가 짝이 맞는지** 두 가지만 확인해도 대부분의 오류를 고칠 수 있습니다.
+?? 다음 중 화면에 `Hello`를 출력하는 코드는 무엇인가요?
+- print(Hello)
++ print("Hello")
+- Print("Hello")
+= 글자(문자열)는 따옴표로 감싸야 하고, 명령어 `print`는 모두 소문자입니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+print("3 + 4")
+```
+- 7
++ 3 + 4
+- 오류가 발생한다
+= 따옴표 안의 내용은 계산하지 않고 글자 그대로 출력합니다.
+?? `#`으로 시작하는 줄은 어떻게 처리되나요?
++ 실행되지 않는다
+- 화면에 그대로 출력된다
+- 오류가 발생한다
+= `#` 뒤의 내용은 주석으로, 사람을 위한 설명입니다.
+%% 두 줄 인사하기
+첫째 줄에 `안녕, 파이썬!`, 둘째 줄에 `잘 부탁해.`를 출력하세요.
+힌트: `print()`를 두 번 사용합니다. 띄어쓰기와 문장부호까지 똑같이 적어 주세요.
+```start
+# 여기에 코드를 작성하세요.
+
+```
+```sol
+print("안녕, 파이썬!")
+print("잘 부탁해.")
+```
+```case
+{"out":"안녕, 파이썬!\n잘 부탁해."}
+```
+%% 계산 결과 출력하기
+파이썬에게 `1234 + 5678`을 계산시켜 결과를 출력하세요.
+힌트: 숫자를 따옴표로 감싸지 마세요.
+```start
+print("1234 + 5678")
+```
+```sol
+print(1234 + 5678)
+```
+```case
+{"out":"6912"}
+```
+```must
+\+ => 결과를 직접 적지 말고 `+`로 계산해 보세요.
+```
+
+@@ variables|변수|변수|1
+> 변수는 값에 붙이는 이름입니다. 값을 저장해 두면 나중에 이름만 불러서 다시 쓸 수 있습니다.
+## 변수가 왜 필요한가요?
+커피 가격이 4500원인 가게의 계산 프로그램을 만든다고 생각해 봅시다. 코드 열 곳에 `4500`을 직접 적어 두면, 가격이 오를 때 열 곳을 모두 고쳐야 합니다. 하지만 `price`라는 이름에 4500을 저장해 두고 이름을 쓰면 한 곳만 고치면 됩니다.
+변수는 **이름표를 붙인 상자**라고 생각하면 됩니다. 상자에 값을 넣어 두고, 필요할 때 이름표를 보고 꺼내 씁니다.
+## 변수 만들기
+`이름 = 값` 형태로 만듭니다. 여기서 `=`은 수학의 '같다'가 아닙니다. **오른쪽 값을 왼쪽 이름에 저장한다**는 뜻이므로, 항상 오른쪽부터 읽으세요.
+[box] name:"민지": | age:20: | height:165.5:
+```py
+name = "민지"
+age = 20
+height = 165.5
+
+print(name)
+print(age)
+print(height)
+```
+#. `name = "민지"`는 문자열 "민지"를 `name`이라는 이름에 저장합니다. 이때 화면에는 아무것도 나타나지 않습니다.
+#. `age`와 `height`에도 숫자를 저장합니다. 숫자에는 따옴표를 붙이지 않습니다.
+#. `print(name)`은 `name`에 들어 있는 값인 `민지`를 보여 줍니다.
+[tip] `print(name)`과 `print("name")`은 다릅니다. 따옴표가 없으면 변수에 든 값을, 따옴표가 있으면 name이라는 글자를 그대로 보여 줍니다.
+## 변수로 계산하기
+변수에 숫자가 들어 있으면 숫자처럼 계산할 수 있습니다. 계산 결과를 새 변수에 저장할 수도 있습니다.
+```py
+price = 4500
+count = 3
+total = price * count
+
+print("총 금액:", total)
+```
+`price * count`가 먼저 계산되어 13500이 되고, 그 값이 `total`에 저장됩니다. `price`를 5000으로 바꾸어 실행해 보세요. 한 곳만 고쳤는데 총 금액이 함께 바뀝니다.
+## 값 바꾸기
+변수에 새 값을 저장하면 이전 값은 사라집니다. 상자에 든 물건을 꺼내고 새 물건을 넣는 것과 같습니다.
+```py
+count = 1
+print(count)
+
+count = 10
+print(count)
+
+count = count + 1
+print(count)
+```
+마지막의 `count = count + 1`이 처음에는 이상해 보일 수 있습니다. 순서대로 읽으면 어렵지 않습니다.
+#. 먼저 오른쪽 `count + 1`을 계산합니다. 지금 `count`는 10이므로 결과는 11입니다.
+#. 계산한 11을 왼쪽의 `count`에 다시 저장합니다. 이제 `count`는 11입니다.
+이 방법은 뒤에서 횟수를 세거나 합계를 구할 때 아주 자주 쓰입니다.
+## 여러 변수를 한 번에
+쉼표로 나누어 한 줄에서 여러 변수를 만들 수 있습니다. 순서대로 짝을 지어 저장됩니다. 두 변수의 값을 맞바꿀 때도 편리합니다.
+```py
+x, y = 3, 7
+print(x, y)
+
+x, y = y, x
+print(x, y)
+```
+## 이름 짓는 규칙
+이름은 자유롭게 지을 수 있지만 지켜야 할 규칙이 있습니다.
+|규칙|가능|불가능|
+|문자, 숫자, 밑줄(_)만 사용|user_name|user-name|
+|숫자로 시작할 수 없음|score1|1score|
+|파이썬 예약어는 쓸 수 없음|my_class|class|
+|대문자와 소문자를 구별|age와 Age는 다른 변수||
+**예약어**는 `if`, `for`, `class`처럼 파이썬이 이미 뜻을 정해 둔 단어입니다. 규칙만 지키면 어떤 이름이든 되지만, 뜻이 드러나는 이름이 읽기 쉽습니다. `a`보다 `total_price`가 좋은 이름입니다. 단어 사이는 밑줄로 잇는 것이 파이썬의 관례입니다.
+!! 만들지 않은 변수를 사용하면 `NameError`가 발생합니다. 대부분 철자가 틀렸거나, 변수를 만드는 줄보다 먼저 사용한 경우입니다. 오류 메시지에 적힌 이름과 내가 만든 이름을 한 글자씩 비교해 보세요.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a = 5
+a = a + 3
+print(a)
+```
+- 5
++ 8
+- a + 3
+= `a`에 저장된 5에 3을 더한 값 8이 다시 `a`에 저장됩니다.
+?? 변수 이름으로 사용할 수 있는 것은 무엇인가요?
+- 2nd_score
+- total-price
++ total_price
+= 숫자로 시작할 수 없고, 빼기 기호(-)도 쓸 수 없습니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+```
+- 1 2
++ 2 1
+- 2 2
+= 두 변수의 값이 서로 바뀝니다.
+%% 자기소개 변수
+변수 `city`에 `"부산"`, 변수 `year`에 `2026`을 저장하고 한 줄에 하나씩 출력하세요.
+힌트: 문자열에는 따옴표가 필요하고 숫자에는 필요 없습니다.
+```start
+city =
+year =
+
+```
+```sol
+city = "부산"
+year = 2026
+
+print(city)
+print(year)
+```
+```case
+{"out":"부산\n2026"}
+```
+```must
+city\s*= => 변수 `city`를 만들어 주세요.
+year\s*= => 변수 `year`를 만들어 주세요.
+```
+%% 총 금액 구하기
+커피 한 잔은 4500원입니다. 3잔의 총 금액을 변수 `total`에 저장하고 출력하세요.
+힌트: 곱하기 기호는 `*`입니다.
+```start
+price = 4500
+count = 3
+
+```
+```sol
+price = 4500
+count = 3
+total = price * count
+print(total)
+```
+```case
+{"out":"13500"}
+```
+```must
+total\s*= => 변수 `total`에 결과를 저장해 주세요.
+```
+
+@@ types|자료형과 형 변환|자료형|1
+> 값에는 종류가 있습니다. 숫자 5와 글자 "5"는 사람 눈에는 비슷하지만 파이썬은 전혀 다르게 다룹니다. 이 차이를 알면 초보자가 가장 많이 겪는 오류를 피할 수 있습니다.
+## 자료형이란 무엇인가요?
+값의 종류를 **자료형**이라고 합니다. 자료형에 따라 할 수 있는 일이 다릅니다. 나이는 더하고 뺄 수 있지만 이름은 뺄 수 없는 것과 같습니다.
+|자료형|이름|쓰임|예|
+|정수|int|개수, 나이, 점수|10, -3, 0|
+|실수|float|키, 온도, 평균|3.14, -0.5|
+|문자열|str|이름, 주소, 문장|"안녕", '123'|
+|참/거짓|bool|조건의 결과|True, False|
+`int`는 integer(정수), `str`은 string(문자열)을 줄인 말입니다. `True`와 `False`는 첫 글자를 반드시 대문자로 씁니다.
+## 자료형 확인하기
+`type()`에 값을 넣으면 자료형을 알려 줍니다. 코드가 뜻대로 움직이지 않을 때 확인해 보면 좋습니다.
+```py
+print(type(10))
+print(type(3.14))
+print(type("10"))
+print(type(True))
+```
+결과의 `<class 'int'>`는 "정수(int)입니다"라는 뜻으로 읽으면 됩니다. 첫째 줄의 `10`은 정수이지만, 셋째 줄의 `"10"`은 따옴표가 있어 문자열입니다.
+## 자료형이 다르면 결과도 다릅니다
+같은 `+` 기호도 숫자끼리는 **덧셈**, 문자열끼리는 **이어 붙이기**가 됩니다.
+```py
+print(10 + 20)
+print("10" + "20")
+print("하" * 3)
+```
+#. `10 + 20`은 숫자끼리 더해 `30`이 됩니다.
+#. `"10" + "20"`은 글자를 나란히 붙여 `1020`이 됩니다.
+#. `"하" * 3`은 문자열을 3번 반복해 `하하하`가 됩니다.
+## 자료형 바꾸기
+자료형을 바꾸는 것을 **형 변환**이라고 합니다. 바꾸고 싶은 자료형의 이름을 함수처럼 사용합니다.
+|함수|하는 일|예|결과|
+|int()|정수로 바꾸기|int("25")|25|
+|float()|실수로 바꾸기|float("3.5")|3.5|
+|str()|문자열로 바꾸기|str(100)|"100"|
+```py
+text = "25"
+number = int(text)
+print(number + 5)
+
+print(float("3.5") * 2)
+print(str(100) + "점")
+print(int(3.9))
+```
+#. `text`는 문자열 "25"입니다. 이대로는 5를 더할 수 없습니다.
+#. `int(text)`가 문자열 "25"를 숫자 25로 바꾸어 `number`에 저장합니다. 이제 더하기가 됩니다.
+#. `str(100) + "점"`은 숫자 100을 문자열로 바꾼 뒤 이어 붙여 `100점`이 됩니다.
+#. `int(3.9)`는 `3`입니다. 반올림이 아니라 **소수점 아래를 버린다**는 점에 주의하세요.
+## 언제 형 변환이 필요한가요?
+다음 장에서 배울 `input()`으로 숫자를 입력받으면 항상 문자열로 들어옵니다. 그래서 `int()`로 바꾸는 일이 아주 자주 생깁니다. 아래 코드는 일부러 틀리게 적었습니다. 실행해 보고 `age`를 `str(age)`로 고쳐 보세요.
+```py error
+age = 20
+print("나이: " + age)
+```
+[tip] 쉼표를 쓰면 형 변환 없이도 함께 출력할 수 있습니다. `print("나이:", age)`처럼 적으면 됩니다.
+!! 숫자와 문자열은 `+`로 더할 수 없습니다. `"나이: " + 20`은 `TypeError`입니다. 또 `int("3.5")`나 `int("스무살")`처럼 정수로 볼 수 없는 글자를 바꾸려 하면 `ValueError`가 발생합니다.
+?? `"5" + "3"`의 결과는 무엇인가요?
+- 8
++ "53"
+- 오류가 발생한다
+= 문자열끼리 더하면 이어 붙입니다.
+?? `type(3.0)`의 결과는 무엇인가요?
+- <class 'int'>
++ <class 'float'>
+- <class 'str'>
+= 소수점이 있으면 값이 딱 떨어져도 실수(float)입니다.
+?? `int("12") + 3`의 결과는 무엇인가요?
++ 15
+- "123"
+- 오류가 발생한다
+= 문자열 "12"가 정수 12로 바뀐 뒤 3이 더해집니다.
+%% 문자열을 숫자로
+`a`와 `b`는 문자열입니다. 두 값을 정수로 바꾸어 더한 결과를 출력하세요.
+힌트: `int(a)`처럼 각각 바꾼 뒤 더합니다.
+```start
+a = "150"
+b = "250"
+
+```
+```sol
+a = "150"
+b = "250"
+print(int(a) + int(b))
+```
+```case
+{"out":"400"}
+```
+```must
+int\( => `int()`로 형 변환을 해 주세요.
+```
+%% 점수 문장 만들기
+`score`를 문자열로 바꾸고 `+`로 이어 붙여 `내 점수는 95점입니다.`를 출력하세요.
+힌트: `"내 점수는 " + str(score) + ...`
+```start
+score = 95
+
+```
+```sol
+score = 95
+print("내 점수는 " + str(score) + "점입니다.")
+```
+```case
+{"out":"내 점수는 95점입니다."}
+```
+```must
+str\( => `str()`로 형 변환을 해 주세요.
+```
+
+@@ io|입력과 출력|입/출력|1
+> 프로그램은 값을 입력받아 처리한 뒤 결과를 출력합니다. 자판기에 돈을 넣고(입력) 음료를 받는 것(출력)과 같습니다. 입력은 `input()`, 출력은 `print()`가 담당합니다.
+## 여러 값을 한 줄에 출력하기
+`print()` 안에 쉼표로 여러 값을 나열하면 한 줄에 함께 출력됩니다. 값 사이에는 빈칸이 하나씩 자동으로 들어갑니다.
+```py
+name = "민지"
+age = 20
+print(name, "님은", age, "세입니다.")
+print("2026", "12", "30", sep="-")
+print("줄을 ", end="")
+print("바꾸지 않습니다.")
+print("첫째 줄\n둘째 줄")
+```
+* `sep="-"`: 값과 값 사이에 빈칸 대신 `-`를 넣습니다. separator(구분 기호)를 줄인 말입니다.
+* `end=""`: 출력한 뒤 줄을 바꾸지 않습니다. 원래는 자동으로 줄이 바뀝니다.
+* `\n`: 이 위치에서 줄을 바꾸라는 특별한 기호입니다.
+## f-문자열: 문장 안에 값 넣기
+쉼표로 나열하면 빈칸이 끼어들어 어색할 때가 있습니다. 이때 **f-문자열**을 쓰면 문장을 자연스럽게 만들 수 있습니다. 따옴표 앞에 `f`를 붙이고, 값이 들어갈 자리에 중괄호 `{ }`로 변수 이름을 적습니다.
+```py
+name = "서준"
+score = 92.4567
+money = 1250000
+
+print(f"{name}님의 점수는 {score}점입니다.")
+print(f"{name}님의 점수는 {score:.2f}점입니다.")
+print(f"상금은 {money:,}원입니다.")
+print(f"다음 목표: {score + 5:.1f}점")
+```
+중괄호 안에 `:`을 적고 표시 방법을 정할 수 있습니다.
+|표시 방법|뜻|결과 예|
+|{score:.2f}|소수점 아래 둘째 자리까지|92.46|
+|{score:.1f}|소수점 아래 첫째 자리까지|92.5|
+|{money:,}|천 단위마다 쉼표|1,250,000|
+[tip] 따옴표 앞의 `f`를 빠뜨리면 `{name}`이 값으로 바뀌지 않고 글자 그대로 나옵니다. 결과에 중괄호가 보이면 `f`부터 확인하세요.
+## 입력받기
+`input()`은 사용자가 키보드로 입력할 때까지 프로그램을 멈추고 기다립니다. 괄호 안에는 무엇을 입력해야 하는지 알려 주는 안내 문구를 적습니다. 실행하면 결과 창에 입력 칸이 나타납니다.
+```py
+# 이름을 입력받아 환영 메시지를 출력합니다.
+name = input("이름을 입력하시오.")
+print(name, "님 반갑습니다.")
+```
+#. `input("이름을 입력하시오.")`이 안내 문구를 보여 주고 입력을 기다립니다.
+#. 이름을 입력하고 Enter를 누르면, 입력한 글자가 `name`에 저장됩니다.
+#. `print()`가 저장된 이름과 인사말을 함께 보여 줍니다.
+`input()`의 결과를 변수에 저장하지 않으면 입력한 값이 사라지므로 `변수 = input()` 형태로 씁니다.
+## 숫자를 입력받기
+여기가 가장 중요한 부분입니다. `input()`이 돌려주는 값은 **항상 문자열**입니다. 85를 입력해도 숫자가 아니라 글자 "85"가 들어옵니다. 그래서 계산하려면 `int()`로 바꾸어야 합니다.
+```py
+# 영어와 수학 점수를 입력받아 합계를 구합니다.
+eng = int(input("영어점수: "))
+math = int(input("수학점수: "))
+totalScore = eng + math
+print(f"두수의 합은 {totalScore}입니다.")
+```
+`int(input("영어점수: "))`는 괄호가 두 겹이라 어려워 보이지만, **안쪽부터** 읽으면 됩니다.
+#. 안쪽의 `input("영어점수: ")`이 먼저 실행되어 문자열 "85"를 받습니다.
+#. 바깥쪽의 `int()`가 문자열 "85"를 숫자 85로 바꿉니다.
+#. 숫자 85가 `eng`에 저장됩니다. 수학 점수도 같은 방법으로 저장합니다.
+#. 두 숫자를 더해 `totalScore`에 저장하고, f-문자열로 출력합니다.
+[tip] 키나 몸무게처럼 소수점이 있는 값을 입력받을 때는 `int()` 대신 `float()`를 사용합니다.
+## 한 줄에 여러 값 입력받기
+`80 90`처럼 한 줄에 여러 값을 입력받을 때는 `split()`으로 나누고 `map()`으로 한꺼번에 바꿉니다.
+```py
+a, b = map(int, input("두 수를 빈칸으로 구분해 입력: ").split())
+print(a + b)
+```
+`split()`은 빈칸을 기준으로 글자를 나누고, `map(int, ...)`은 나눈 값을 모두 정수로 바꿉니다. 지금은 "이렇게 쓰면 두 값을 받을 수 있다" 정도로 기억하고, 자세한 내용은 리스트와 함수를 배운 뒤 다시 보아도 됩니다.
+!! `input()`으로 받은 값을 바꾸지 않고 더하면 `3`과 `5`를 입력했을 때 `8`이 아니라 `35`가 나옵니다. 문자열끼리 이어 붙였기 때문입니다. 계산 결과가 이상하면 `int()`를 빠뜨리지 않았는지 확인하세요. 또 `int(input("점수: "))`에서 닫는 괄호는 두 개입니다.
+?? `input()`에 10을 입력했을 때 돌려받는 값의 자료형은 무엇인가요?
+- 정수(int)
++ 문자열(str)
+- 입력한 값에 따라 다르다
+= `input()`은 무엇을 입력해도 문자열로 돌려줍니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+print("A", "B", sep="*")
+```
+- A B
++ A*B
+- A B*
+= `sep`은 값과 값 사이에 들어갈 글자를 정합니다.
+?? `x = 3.14159`일 때 `3.14`를 출력하는 코드는 무엇인가요?
++ print(f"{x:.2f}")
+- print(f"{x:2}")
+- print("{x:.2f}")
+= `.2f`는 소수점 아래 둘째 자리까지 표시합니다. 따옴표 앞의 `f`도 꼭 필요합니다.
+%% 두 수의 합
+정수 두 개를 한 줄에 하나씩 입력받아 합을 출력하세요.
+힌트: `input()`을 두 번 사용하고 각각 `int()`로 바꿉니다.
+```start
+a = input("첫 번째 수: ")
+b = input("두 번째 수: ")
+print(a + b)
+```
+```sol
+a = int(input("첫 번째 수: "))
+b = int(input("두 번째 수: "))
+print(a + b)
+```
+```case
+{"in":["3","5"],"out":"8"}
+{"in":["100","-40"],"out":"60"}
+```
+%% 영수증 출력
+상품 이름, 가격, 수량을 차례로 입력받아 `연필 3개: 1,500원`처럼 출력하세요. (이름 `연필`, 가격 `500`, 수량 `3`인 경우)
+힌트: 천 단위 쉼표는 `{값:,}`로 표시합니다.
+```start
+name = input("상품 이름: ")
+
+```
+```sol
+name = input("상품 이름: ")
+price = int(input("가격: "))
+count = int(input("수량: "))
+print(f"{name} {count}개: {price * count:,}원")
+```
+```case
+{"in":["연필","500","3"],"out":"연필 3개: 1,500원"}
+{"in":["노트북","1200000","2"],"out":"노트북 2개: 2,400,000원"}
+```
+
+@@ operators|연산자|연산자|2
+> 연산자는 값을 계산하거나 비교하는 기호입니다. 더하기, 빼기처럼 익숙한 것부터 몫과 나머지, 비교, 논리 연산까지 차례로 알아봅니다.
+## 산술 연산자: 계산하기
+|연산자|뜻|예|결과|
+|+|더하기|20 + 3|23|
+|-|빼기|20 - 3|17|
+|*|곱하기|20 * 3|60|
+|/|나누기(항상 실수)|7 / 2|3.5|
+|//|나눈 몫|20 // 3|6|
+|%|나눈 나머지|20 % 3|2|
+|**|거듭제곱|20 ** 3|8000|
+```py
+a = 20
+b = 3
+name = "파이썬"
+
+print(a + b)   # 더하기
+print(a // b)  # 20을 3으로 나눈 몫
+print(a % b)   # 20을 3으로 나눈 나머지
+print(a ** b)  # 20의 3제곱
+print(name)
+```
+곱하기는 `×`가 아니라 `*`, 나누기는 `÷`가 아니라 `/`를 씁니다. `%`는 퍼센트가 아니라 **나머지**라는 점에 주의하세요.
+## 몫과 나머지는 언제 쓰나요?
+사탕 20개를 3명에게 나누면 한 명이 6개씩 받고(몫) 2개가 남습니다(나머지). 이렇게 **묶음으로 나누는 문제**에서 `//`와 `%`를 함께 사용합니다.
+```py
+minutes = 135
+print(minutes // 60, "시간")
+print(minutes % 60, "분")
+```
+135분을 60으로 나눈 몫이 2이므로 2시간, 나머지가 15이므로 15분입니다. 나머지는 짝수를 찾을 때도 씁니다. 2로 나눈 나머지가 0이면 짝수입니다.
+## 활용: 거스름돈 계산하기
+지하철 표를 사고 거스름돈을 1000원 지폐와 100원 동전으로 돌려주는 프로그램입니다. 투입한 돈에 `10000`, 1구간 표에 `2`, 2구간 표에 `1`을 입력해 보세요.
+```py
+money = int(input('투입한 돈은? '))
+course1 = int(input('1구간 표의 수는? '))  # 한 장에 1300원
+course2 = int(input('2구간 표의 수는? '))  # 한 장에 1500원
+
+change = money - course1 * 1300 - course2 * 1500
+print(f'거스름돈: {change}원')
+
+change1000 = change // 1000
+change = change % 1000
+change100 = change // 100
+
+print(f'1000원 지폐: {change1000}장')
+print(f'100원 동전: {change100}개')
+```
+10000원을 넣고 1구간 2장, 2구간 1장을 샀을 때 값이 어떻게 바뀌는지 따라가 봅시다.
+#. 표 값은 1300 × 2 + 1500 × 1 = 4100원이므로 `change`는 5900입니다.
+#. `change // 1000`은 5900 안에 1000이 몇 번 들어가는지 구합니다. 5번이므로 지폐는 5장입니다.
+#. `change % 1000`은 지폐를 주고 남은 돈 900입니다. 이 값을 `change`에 다시 저장합니다.
+#. `change // 100`은 9이므로 동전은 9개입니다.
+## 비교 연산자: 참과 거짓
+두 값을 비교해 맞으면 `True`(참), 틀리면 `False`(거짓)를 돌려줍니다.
+|연산자|뜻|age가 20일 때 예|결과|
+|==|같다|age == 19|False|
+|!=|같지 않다|age != 19|True|
+|>|크다(초과)|age > 20|False|
+|>=|크거나 같다(이상)|age >= 20|True|
+|<|작다(미만)|age < 20|False|
+|<=|작거나 같다(이하)|age <= 20|True|
+```py
+age = 20
+print(age >= 19)
+print(age == 19)
+print(age != 19)
+print(10 < age < 30)
+```
+'이상'과 '초과'를 구별하는 것이 중요합니다. 20은 "20 이상"에 들어가지만 "20 초과"에는 들어가지 않습니다. 마지막 줄처럼 범위를 한 번에 쓸 수도 있습니다.
+## 논리 연산자: 조건 여러 개 묶기
+"출석도 했고 점수도 80점 이상"처럼 조건이 여러 개일 때 사용합니다.
+|연산자|뜻|True가 되는 경우|
+|A and B|그리고|둘 다 True일 때|
+|A or B|또는|하나라도 True일 때|
+|not A|아니다|A가 False일 때|
+```py
+score = 85
+attend = True
+
+print(score >= 80 and attend)
+print(score >= 90 or attend)
+print(not attend)
+```
+첫째 줄은 두 조건이 모두 참이어서 `True`입니다. 둘째 줄은 90점 이상은 아니지만 출석했으므로 `or`의 결과가 `True`입니다. `not`은 참과 거짓을 뒤집습니다.
+## 복합 대입 연산자: 줄여 쓰기
+`total = total + 50`처럼 자기 자신에게 다시 저장하는 코드는 `total += 50`으로 줄여 쓸 수 있습니다. 뜻은 똑같습니다.
+```py
+total = 100
+total += 50   # total = total + 50
+total -= 30   # total = total - 30
+total *= 2    # total = total * 2
+print(total)
+```
+100에서 시작해 150, 120, 240으로 바뀝니다.
+[tip] 계산 순서는 수학과 같습니다. 곱하기와 나누기를 먼저 하고 더하기와 빼기를 나중에 합니다. 헷갈리면 괄호로 묶으세요. `(1 + 2) * 3`은 9입니다.
+!! `=`은 저장, `==`는 비교입니다. 조건 자리에 `=`을 쓰면 `SyntaxError`가 발생합니다. 또 `>=`를 `=>`로 거꾸로 적으면 오류가 납니다. 읽는 순서대로 '크거나 같다'이므로 `>` 다음에 `=`을 적습니다.
+?? `17 % 5`의 결과는 무엇인가요?
+- 3
++ 2
+- 3.4
+= 17을 5로 나누면 몫은 3, 나머지는 2입니다.
+?? `10 / 5`의 결과는 무엇인가요?
+- 2
++ 2.0
+- 0
+= `/`의 결과는 나누어떨어져도 항상 실수입니다. 정수 몫이 필요하면 `//`를 씁니다.
+?? `n = 15`일 때 결과가 `True`인 것은 무엇인가요?
+- n > 10 and n < 15
++ n % 3 == 0 and n % 5 == 0
+- not n == 15
+= 15는 3과 5로 모두 나누어떨어집니다.
+%% 초를 분과 초로
+초를 입력받아 `3분 20초` 형태로 출력하세요. (`200` 입력)
+힌트: 분은 60으로 나눈 몫(`//`), 초는 나머지(`%`)입니다.
+```start
+sec = int(input("초: "))
+
+```
+```sol
+sec = int(input("초: "))
+print(f"{sec // 60}분 {sec % 60}초")
+```
+```case
+{"in":["200"],"out":"3분 20초"}
+{"in":["59"],"out":"0분 59초"}
+{"in":["3600"],"out":"60분 0초"}
+```
+%% 짝수이면서 10보다 큰 수
+정수를 입력받아 짝수이면서 10보다 크면 `True`, 아니면 `False`를 출력하세요. 선택문은 사용하지 않습니다.
+힌트: 짝수는 2로 나눈 나머지가 0입니다. 두 조건을 `and`로 연결하세요.
+```start
+n = int(input("정수: "))
+
+```
+```sol
+n = int(input("정수: "))
+print(n % 2 == 0 and n > 10)
+```
+```case
+{"in":["12"],"out":"True"}
+{"in":["10"],"out":"False"}
+{"in":["13"],"out":"False"}
+```
+
+@@ strings|문자열 다루기|문자열|2
+> 문자열은 글자가 순서대로 이어진 값입니다. 필요한 글자만 꺼내고, 바꾸고, 나누는 방법을 배웁니다. 여기서 배우는 번호 세는 법은 뒤에 나오는 리스트에서도 똑같이 쓰입니다.
+## 인덱싱: 한 글자 꺼내기
+문자열의 글자마다 번호가 붙어 있습니다. 이 번호를 **인덱스**라고 하며 **0부터 시작**합니다. 뒤에서부터 셀 때는 -1, -2처럼 음수를 씁니다.
+[box] 0:P:-6 | 1:y:-5 | 2:t:-4 | 3:h:-3 | 4:o:-2 | 5:n:-1
+```py
+word = "Python"
+print(word[0])
+print(word[-1])
+print(len(word))
+```
+#. `word[0]`은 0번 글자인 `P`입니다. 첫 번째 글자가 1번이 아니라는 점을 꼭 기억하세요.
+#. `word[-1]`은 마지막 글자인 `n`입니다. 글자 수를 몰라도 끝 글자를 꺼낼 수 있어 편리합니다.
+#. `len(word)`는 글자 수인 `6`입니다. 마지막 번호는 글자 수보다 1 작은 5번입니다.
+## 슬라이싱: 여러 글자 잘라 내기
+`[시작:끝]`으로 원하는 부분을 잘라 냅니다. 이때 **끝 번호의 글자는 포함되지 않습니다.** 식빵을 칼로 자르듯, 번호 바로 앞에서 자른다고 생각하면 쉽습니다.
+|쓰는 법|뜻|
+|s[2:5]|2번부터 4번까지|
+|s[2:]|2번부터 끝까지|
+|s[:3]|처음부터 2번까지|
+|s[::-1]|전체를 거꾸로|
+환율 안내 문장에서 필요한 부분을 꺼내 보겠습니다. 빈칸과 기호도 한 글자로 세어야 합니다.
+[box] 0:1:-16 | 1:$:-15 | 2: :-14 | 3:환:-13 | 4:율:-12 | 5:은:-11 | 6: :-10 | 7:1:-9 | 8:1:-8 | 9:0:-7 | 10:0:-6 | 11:원:-5 | 12:입:-4 | 13:니:-3 | 14:다:-2 | 15:.:-1
+```py
+my_str = "1$ 환율은 1100원입니다."
+
+print(my_str[0])    # 첫 번째 글자
+print(my_str[-1])   # 마지막 글자(마침표)
+print(my_str[3:5])  # 3번부터 4번까지
+print(my_str[7:])   # 7번부터 끝까지
+print(my_str[:6])   # 처음부터 5번까지
+```
+위의 번호표와 결과를 하나씩 맞추어 보세요. `my_str[3:5]`는 3번 '환'과 4번 '율'을 꺼내고, 5번 '은'은 포함하지 않으므로 `환율`이 됩니다.
+[tip] `끝 번호 - 시작 번호`가 꺼낸 글자 수와 같습니다. `[3:5]`는 5 - 3 = 2글자입니다. 숫자를 바꾸어 여러 번 실행해 보면 금방 익숙해집니다.
+## 메서드: 문자열에 딸린 기능
+**메서드**는 값 뒤에 점(`.`)을 찍어 사용하는 기능입니다. 문자열에는 다음과 같은 메서드가 있습니다.
+|메서드|하는 일|
+|upper(), lower()|대문자, 소문자로 바꾸기|
+|strip()|양쪽 빈칸 없애기|
+|replace(a, b)|a를 b로 바꾸기|
+|split(기준)|나누어 리스트로 만들기|
+|기준.join(리스트)|리스트를 하나로 합치기|
+|count(글자)|몇 번 나오는지 세기|
+|find(글자)|위치 찾기(없으면 -1)|
+```py
+text = "  apple, banana, apple  "
+text = text.strip()
+
+print(text.upper())
+print(text.replace("apple", "grape"))
+print(text.count("apple"))
+print("banana" in text)
+```
+`strip()`으로 양쪽의 빈칸을 없앤 결과를 `text`에 다시 저장했습니다. 마지막 줄의 `in`은 "안에 들어 있나요?"라고 묻는 것으로, 들어 있으면 `True`입니다.
+## 나누기와 합치기
+`split()`은 기준이 되는 글자에서 문자열을 나누고, `join()`은 반대로 여러 조각을 하나로 잇습니다.
+```py
+phone = "010-1234-5678"
+parts = phone.split("-")
+print(parts)
+print(parts[1])
+
+print("/".join(["2026", "12", "30"]))
+```
+`split("-")`은 `-`를 기준으로 전화번호를 세 조각으로 나눕니다. 결과인 대괄호 묶음이 9장에서 배울 **리스트**입니다. `parts[1]`은 1번 조각인 `1234`입니다.
+!! 문자열은 한 글자만 바꿀 수 없습니다. `word[0] = "J"`는 `TypeError`입니다. 메서드도 원본을 바꾸지 않고 새 문자열을 돌려주므로, `text = text.strip()`처럼 결과를 다시 저장해야 합니다. 또 없는 번호를 꺼내면 `IndexError`가 발생합니다.
+?? `s = "HELLO"`일 때 `s[1]`은 무엇인가요?
+- H
++ E
+- L
+= 인덱스는 0부터 시작하므로 1번은 두 번째 글자입니다.
+?? `"PROGRAM"[0:3]`의 결과는 무엇인가요?
++ PRO
+- PROG
+- ROG
+= 0, 1, 2번까지만 포함하고 끝 번호 3은 포함하지 않습니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+s = "cat"
+s.upper()
+print(s)
+```
+- CAT
++ cat
+- 오류가 발생한다
+= `upper()`는 새 문자열을 돌려줄 뿐 `s`를 바꾸지 않습니다.
+%% 이메일 아이디 꺼내기
+이메일 주소를 입력받아 `@` 앞의 아이디만 출력하세요.
+힌트: `split("@")`의 결과에서 0번을 꺼냅니다.
+```start
+email = input("이메일: ")
+
+```
+```sol
+email = input("이메일: ")
+print(email.split("@")[0])
+```
+```case
+{"in":["python@example.com"],"out":"python"}
+{"in":["a1@school.ac.kr"],"out":"a1"}
+```
+%% 회문 검사
+단어를 입력받아 거꾸로 읽어도 같으면 `True`, 아니면 `False`를 출력하세요. 대문자와 소문자는 구별하지 않습니다.
+힌트: `lower()`로 통일한 뒤 `[::-1]`로 뒤집은 것과 비교하세요.
+```start
+word = input("단어: ")
+
+```
+```sol
+word = input("단어: ").lower()
+print(word == word[::-1])
+```
+```case
+{"in":["Level"],"out":"True"}
+{"in":["기러기"],"out":"True"}
+{"in":["python"],"out":"False"}
+```
+
+@@ if|선택문|선택문|2
+> 지금까지의 코드는 모든 줄이 차례대로 실행되었습니다. 선택문을 쓰면 조건에 따라 실행할 코드를 고를 수 있습니다. "비가 오면 우산을 챙긴다"를 코드로 옮기는 방법입니다.
+## if: 조건이 참일 때만 실행하기
+`if`는 '만약 ~라면'이라는 뜻입니다. 조건이 `True`일 때만 아래에 들여 쓴 코드를 실행합니다.
+```py
+temperature = 31
+
+if temperature >= 30:
+    print("폭염에 주의하세요.")
+    print("물을 자주 드세요.")
+
+print("오늘도 좋은 하루 되세요.")
+```
+모양에서 두 가지를 꼭 지켜야 합니다.
+* **콜론(:)**: 조건 끝에 붙입니다. "이제 실행할 내용이 나온다"는 표시입니다.
+* **들여쓰기**: 조건에 딸린 코드는 앞을 네 칸 띄웁니다. 어디까지가 `if`에 속하는지를 들여쓰기로 구별합니다.
+들여 쓰지 않은 마지막 `print()`는 조건과 관계없이 항상 실행됩니다. `temperature`를 20으로 바꾸어 실행해 차이를 확인해 보세요.
+## else: 그렇지 않으면
+`else`는 조건이 거짓일 때 실행할 코드를 적습니다. 둘 중 하나는 반드시 실행됩니다. 다음은 60점을 기준으로 합격과 불합격을 나누는 프로그램입니다.
+```py
+score = int(input("최종 점수를 입력하세요: "))
+
+if score >= 60 :
+    result = "합격"
+else:
+    result = "불합격"
+
+print(result)
+```
+#. 점수를 입력받아 숫자로 바꿉니다.
+#. `score >= 60`을 검사합니다. 75를 입력했다면 참이므로 `result`에 "합격"이 저장되고 `else` 부분은 건너뜁니다.
+#. 40을 입력했다면 거짓이므로 `else` 아래로 가서 "불합격"이 저장됩니다.
+#. 마지막 `print(result)`는 어느 쪽이든 실행됩니다.
+경계 값인 `60`을 넣어 보는 습관을 들이세요. `>=`이므로 60점은 합격입니다.
+## 활용: 배송비 계산하기
+5만 원 이상 주문하면 배송비가 무료인 쇼핑몰입니다. 조건에 따라 변수에 다른 값을 저장한 뒤 계산에 사용합니다.
+```py
+order_price = int(input("주문 금액을 입력하세요: "))
+
+if order_price >= 50000 :
+    delivery_fee = 0
+else :
+    delivery_fee = 3000
+
+print(f"배송비: {delivery_fee}원")
+print(f"총 결제 금액: {order_price + delivery_fee}원")
+```
+`48000`을 입력하면 배송비 3000원이 더해져 51000원, `50000`을 입력하면 배송비 없이 50000원이 됩니다.
+## elif: 여러 갈래로 나누기
+갈래가 셋 이상이면 `elif`를 사용합니다. else if를 줄인 말로 '그게 아니라 만약 ~라면'이라는 뜻입니다. 원하는 만큼 여러 번 쓸 수 있습니다.
+```py
+score = int(input('점수입력: '))
+
+if score >= 90 :
+    grade = 'A'
+elif score >= 80 :
+    grade = 'B'
+elif score >= 70 :
+    grade = 'C'
+else:
+    grade = 'F'
+
+print(f'등급은 {grade} 입니다.')
+```
+파이썬은 위에서부터 차례로 검사하다가 **처음으로 참인 곳 하나만** 실행하고 나머지는 건너뜁니다. 85를 입력하면 이렇게 진행됩니다.
+|순서|조건|결과|
+|1|85 >= 90|거짓이므로 다음으로|
+|2|85 >= 80|참이므로 'B'를 저장하고 끝|
+|3|85 >= 70|검사하지 않음|
+둘째 조건에 "90점 미만"을 적지 않아도 되는 이유가 여기에 있습니다. 첫 조건에서 90점 이상이 이미 걸러졌기 때문입니다.
+## 조건 두 개를 한 번에 검사하기
+5장에서 배운 `and`와 `or`를 조건에 쓸 수 있습니다. 주문 금액이 3만 원 이상**이고** 카드가 python 카드일 때만 배송료를 면제해 봅시다.
+```py
+price = int(input("주문금액 입력: "))
+card = input('카드 종류 입력: ')
+
+if (price >= 30000) and (card == 'python') :
+    print('배송료가 없습니다.')
+else:
+    print('배송료는 3,000원 입니다.')
+```
+`and`는 두 조건이 모두 참이어야 합니다. 금액이 40000원이어도 다른 카드를 입력하면 배송료를 냅니다. `and`를 `or`로 바꾸면 어떻게 달라지는지 실험해 보세요.
+## 조건 안의 조건
+지역에 따라 무료 배송 기준이 다르다면, 먼저 지역을 나누고 그 안에서 다시 금액을 검사합니다. 이렇게 선택문 안에 선택문을 넣는 것을 **중첩**이라고 합니다.
+```py
+region = input("배송 지역을 입력하세요 (제주도 / 기타): ")
+order_price = int(input("주문 금액을 입력하세요: "))
+
+if region == "제주도":
+    if order_price >= 100000 :
+        delivery_fee = 0
+    else:
+        delivery_fee = 8000
+else:
+    if order_price >= 50000 :
+        delivery_fee = 0
+    else:
+        delivery_fee = 3000
+
+print(f"배송비: {delivery_fee}원")
+print(f"총 결제 금액: {order_price + delivery_fee}원")
+```
+|지역|무료 배송 기준|기준 미만일 때 배송비|
+|제주도|10만 원 이상|8000원|
+|기타|5만 원 이상|3000원|
+안쪽 `if`는 여덟 칸 들여 씁니다. 바깥 조건에 네 칸, 안쪽 조건에 네 칸을 더한 것입니다. 표의 네 가지 경우를 모두 입력해 보면 구조를 확실히 이해할 수 있습니다.
+## 한 줄로 쓰기
+값 하나를 고르는 단순한 선택은 `참일 때 값 if 조건 else 거짓일 때 값`으로 줄일 수 있습니다. 익숙해진 뒤에 사용해도 늦지 않습니다.
+```py
+n = 7
+result = "짝수" if n % 2 == 0 else "홀수"
+print(result)
+```
+!! 콜론을 빠뜨리면 `SyntaxError`, 들여쓰기가 빠지면 `IndentationError`가 납니다. 또 점수 조건을 `score >= 70`부터 검사하면 95점도 C가 됩니다. **큰 점수부터** 차례로 적으세요. 문자열을 비교할 때는 띄어쓰기까지 똑같아야 하므로, "제주도 "처럼 빈칸이 들어가면 다른 값으로 봅니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+x = 85
+if x >= 70:
+    print("C")
+elif x >= 80:
+    print("B")
+```
+- B
++ C
+- C와 B가 모두 출력된다
+= 첫 조건 `x >= 70`이 참이므로 C만 출력하고 끝납니다.
+?? `if` 문에서 조건 뒤에 반드시 필요한 기호는 무엇인가요?
+- ;
++ :
+- { }
+= 파이썬은 콜론과 들여쓰기로 실행 범위를 나타냅니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+n = 3
+if n > 5:
+    print("크다")
+print("끝")
+```
+- 크다
++ 끝
+- 아무것도 출력되지 않는다
+= 조건이 거짓이라 "크다"는 건너뛰고, 들여 쓰지 않은 마지막 줄은 실행됩니다.
+%% 양수, 음수, 0
+정수를 입력받아 `양수`, `음수`, `0` 중 알맞은 것을 출력하세요.
+힌트: 갈래가 세 개이므로 `if`, `elif`, `else`를 사용합니다.
+```start
+n = int(input("정수: "))
+
+```
+```sol
+n = int(input("정수: "))
+if n > 0:
+    print("양수")
+elif n < 0:
+    print("음수")
+else:
+    print("0")
+```
+```case
+{"in":["8"],"out":"양수"}
+{"in":["-3"],"out":"음수"}
+{"in":["0"],"out":"0"}
+```
+%% 놀이공원 요금
+나이를 입력받아 요금을 출력하세요. 8세 미만은 `0원`, 8세 이상 19세 미만은 `15000원`, 65세 이상은 `10000원`, 나머지는 `25000원`입니다.
+힌트: 65세 이상을 따로 검사해야 합니다. 경계인 8, 19, 65를 넣어 확인해 보세요.
+```start
+age = int(input("나이: "))
+
+```
+```sol
+age = int(input("나이: "))
+if age < 8:
+    print("0원")
+elif age < 19:
+    print("15000원")
+elif age < 65:
+    print("25000원")
+else:
+    print("10000원")
+```
+```case
+{"in":["7"],"out":"0원"}
+{"in":["8"],"out":"15000원"}
+{"in":["19"],"out":"25000원"}
+{"in":["65"],"out":"10000원"}
+```
+
+@@ loops|반복문|반복문|2
+> 같은 일을 여러 번 해야 할 때 코드를 복사해 붙일 필요가 없습니다. 반복문이 대신 해 줍니다. 컴퓨터가 가장 잘하는 일이 바로 지치지 않고 반복하는 것입니다.
+## 반복문은 두 가지입니다
+|반복문|알맞은 경우|생활 속 예|
+|for|횟수나 대상이 정해져 있을 때|계단 10개 오르기|
+|while|조건이 참인 동안 계속할 때|배가 부를 때까지 먹기|
+## for와 range()
+`range()`는 정해진 범위의 수를 차례로 만들어 줍니다. `for`는 그 수를 하나씩 꺼내 변수에 넣고, 들여 쓴 코드를 실행합니다.
+```py
+for i in range(1, 6):
+    print(f"{i}번째 반복")
+```
+#. `range(1, 6)`은 1, 2, 3, 4, 5를 만듭니다. **끝 번호 6은 포함하지 않습니다.**
+#. 첫 번째 반복에서 `i`에 1이 들어가고 `print()`가 실행됩니다.
+#. 다시 `for`로 돌아가 `i`가 2가 되고, 5까지 같은 일을 반복합니다.
+#. 더 꺼낼 수가 없으면 반복이 끝납니다.
+|표현|만들어지는 수|설명|
+|range(5)|0, 1, 2, 3, 4|0부터 5개|
+|range(1, 6)|1, 2, 3, 4, 5|1부터 5까지|
+|range(1, 10, 2)|1, 3, 5, 7, 9|2씩 건너뛰기|
+|range(5, 0, -1)|5, 4, 3, 2, 1|거꾸로 세기|
+문자열을 넣으면 글자를 하나씩 꺼냅니다.
+```py
+for ch in "파이썬":
+    print(ch)
+```
+## 합계 구하기
+반복문에서 가장 많이 쓰는 방법입니다. 저금통에 돈을 하나씩 넣듯이, 0에서 시작한 변수에 값을 계속 더해 갑니다. 이것을 **누적**이라고 합니다.
+```py
+total_for = 0
+
+for i in range(1, 101) :
+    total_for += i
+
+print(f'for문 결과: {total_for}')
+```
+처음 네 번의 반복에서 값이 어떻게 바뀌는지 살펴봅시다.
+|반복|i|더하기|total_for|
+|시작 전|||0|
+|1번째|1|0 + 1|1|
+|2번째|2|1 + 2|3|
+|3번째|3|3 + 3|6|
+|4번째|4|6 + 4|10|
+이렇게 100까지 더하면 `5050`이 됩니다. `total_for = 0`은 반드시 반복문 **앞**에 있어야 합니다. 안에 넣으면 반복할 때마다 0으로 돌아갑니다. 마지막 `print()`는 들여 쓰지 않았으므로 반복이 모두 끝난 뒤 한 번만 실행됩니다.
+## while: 조건이 참인 동안
+`while` 뒤의 조건이 참이면 안쪽을 실행하고, 다시 위로 올라가 조건을 검사합니다. 조건이 거짓이 되면 반복을 끝냅니다. 같은 합계를 `while`로 구해 보겠습니다.
+```py
+total_while = 0
+i = 1
+
+while i <= 100 :
+    total_while += i
+    i += 1
+
+print(f'while문 결과 : {total_while}')
+```
+`for`와 달리 세 가지를 직접 챙겨야 합니다.
+#. **시작 값**: `i = 1`로 어디서 시작할지 정합니다.
+#. **조건**: `i <= 100`인 동안 반복합니다.
+#. **변화**: `i += 1`로 1씩 늘립니다. 이 줄이 없으면 `i`가 계속 1이어서 반복이 끝나지 않습니다.
+[tip] 1부터 100까지처럼 범위가 정해진 일은 `for`가 더 간단합니다. `while`은 "사용자가 그만이라고 할 때까지"처럼 몇 번 반복할지 모를 때 알맞습니다.
+## break와 continue
+* `break`: 반복을 **즉시 끝내고** 밖으로 나갑니다.
+* `continue`: 이번 차례만 **건너뛰고** 다음 차례로 넘어갑니다.
+점수 목록에서 잘못 입력된 점수는 건너뛰고, -1을 만나면 채점을 중단하는 예제입니다. 대괄호로 묶은 값은 9장에서 배울 리스트이며, `for`가 앞에서부터 하나씩 꺼냅니다.
+```py
+scores = [85, 105, -1, 70, 105, 88]
+
+for s in scores:
+    if s == -1:
+        print("채점 중단")
+        break
+
+    if s < 0 or s > 100:
+        continue
+
+    print(f"유효한 점수: {s}")
+```
+|차례|s|일어나는 일|
+|1|85|정상 점수이므로 출력|
+|2|105|100을 넘으므로 continue로 건너뜀|
+|3|-1|"채점 중단"을 출력하고 break로 종료|
+|4~6|70, 105, 88|이미 끝났으므로 실행되지 않음|
+`-1`을 지우고 다시 실행하면 70과 88도 출력됩니다.
+## 활용: 끝낼 때까지 입력받기
+`while True`는 조건이 항상 참이므로 끝없이 반복합니다. 이럴 때는 안에서 `break`로 빠져나갈 길을 꼭 만들어 둡니다.
+```py
+total = 0
+
+while True:
+    score = int(input("점수 입력 (1~100, 종료는 -1): "))
+
+    if score == -1:
+        print(f"점수 합계: {total}")
+        break
+
+    if score < 1 or score > 100:
+        continue
+
+    total += score
+```
+#. 점수를 계속 입력받습니다. `80`, `200`, `90`, `-1`을 차례로 입력해 보세요.
+#. `-1`이면 지금까지의 합계를 보여 주고 `break`로 끝냅니다.
+#. 1~100을 벗어난 200은 `continue`로 건너뛰므로 합계에 들어가지 않습니다.
+#. 정상 점수만 `total`에 더해져 결과는 170입니다.
+## 반복 안의 반복
+바깥 반복이 한 번 돌 때마다 안쪽 반복은 처음부터 끝까지 돕니다. 시계의 시침이 한 칸 움직이는 동안 분침이 한 바퀴 도는 것과 비슷합니다.
+```py
+for dan in range(2, 5):
+    for n in range(1, 10):
+        print(f"{dan}x{n}={dan * n}", end=" ")
+    print()
+```
+`dan`이 2일 때 `n`이 1부터 9까지 돌아 2단이 한 줄에 출력됩니다. 안쪽 반복이 끝나면 빈 `print()`가 줄을 바꾸고, `dan`이 3이 되어 3단을 출력합니다.
+!! `while` 안에서 조건 변수를 바꾸지 않으면 끝나지 않는 **무한 반복**이 됩니다. 이 사이트에서는 **중지** 버튼을 누르면 멈추고, 10초가 지나면 자동으로 중단됩니다. 결과가 하나 모자라거나 많을 때는 `range()`의 끝 번호가 포함되지 않는다는 점을 확인하세요.
+?? `range(2, 6)`이 만드는 수는 무엇인가요?
++ 2, 3, 4, 5
+- 2, 3, 4, 5, 6
+- 3, 4, 5, 6
+= 끝 번호 6은 포함하지 않습니다.
+?? 다음 코드는 `*`을 몇 개 출력하나요?
+```
+for i in range(3):
+    for j in range(2):
+        print("*")
+```
+- 5개
++ 6개
+- 3개
+= 바깥 3번 × 안쪽 2번 = 6번 실행됩니다.
+?? 반복 전체를 즉시 끝내는 명령은 무엇인가요?
+- continue
++ break
+- pass
+= `continue`는 이번 차례만 건너뛰고 다음 차례로 넘어갑니다.
+%% 짝수의 합
+정수 `n`을 입력받아 1부터 n까지의 짝수의 합을 출력하세요.
+힌트: `range(2, n + 1, 2)`를 쓰거나, 반복 안에서 짝수인지 검사하세요.
+```start
+n = int(input("n: "))
+total = 0
+
+print(total)
+```
+```sol
+n = int(input("n: "))
+total = 0
+for i in range(2, n + 1, 2):
+    total += i
+print(total)
+```
+```case
+{"in":["10"],"out":"30"}
+{"in":["7"],"out":"12"}
+{"in":["1"],"out":"0"}
+```
+```must
+for|while => 반복문을 사용해 주세요.
+```
+%% 별 계단
+줄 수를 입력받아 별 계단을 출력하세요. `3`을 입력하면 첫 줄에 `*`, 둘째 줄에 `**`, 셋째 줄에 `***`가 나옵니다.
+힌트: 문자열에 숫자를 곱하면 그만큼 반복됩니다. `"*" * 3`은 `***`입니다.
+```start
+n = int(input("줄 수: "))
+
+```
+```sol
+n = int(input("줄 수: "))
+for i in range(1, n + 1):
+    print("*" * i)
+```
+```case
+{"in":["3"],"out":"*\n**\n***"}
+{"in":["5"],"out":"*\n**\n***\n****\n*****"}
+```
+```must
+for|while => 반복문을 사용해 주세요.
+```
+
+@@ list|리스트|리스트|3
+> 리스트는 여러 값을 순서대로 담는 자료형입니다. 학생 30명의 점수를 변수 30개에 나누어 담는 대신, 리스트 하나에 모두 담을 수 있습니다.
+## 리스트 만들기와 꺼내기
+대괄호 `[ ]` 안에 값을 쉼표로 나누어 적습니다. 문자열에서 배운 인덱스와 슬라이싱을 똑같이 사용합니다. 번호는 여기서도 **0부터** 시작합니다.
+[box] 0:25:-7 | 1:30:-6 | 2:28:-5 | 3:-5:-4 | 4:10:-3 | 5:0:-2 | 6:15:-1
+```py
+temps = [25, 30, 28, -5, 10, 0, 15]
+
+print(temps[0])     # 첫 번째 값
+print(temps[2:5])   # 2번부터 4번까지
+print(temps[::-1])  # 순서를 거꾸로
+print(len(temps))   # 값의 개수
+print(30 in temps)  # 30이 들어 있나요?
+```
+#. `temps[0]`은 0번 값인 `25`입니다.
+#. `temps[2:5]`는 2, 3, 4번 값을 담은 새 리스트 `[28, -5, 10]`입니다. 5번은 포함하지 않습니다.
+#. `temps[::-1]`은 순서를 뒤집은 새 리스트를 만듭니다. 원래 `temps`는 바뀌지 않습니다.
+## 값 바꾸기와 추가하기
+리스트는 만든 뒤에도 내용을 바꿀 수 있습니다. 온라인 쇼핑몰의 장바구니를 떠올려 보세요.
+```py
+cart = ['사과', '바나나']
+cart.append('포도')
+cart.insert(1, '망고')
+print(f'현재 장바구니: {cart}')
+
+cart[0] = '배'
+print(cart)
+```
+|단계|장바구니|
+|처음|사과, 바나나|
+|append('포도')|사과, 바나나, 포도|
+|insert(1, '망고')|사과, 망고, 바나나, 포도|
+|cart[0] = '배'|배, 망고, 바나나, 포도|
+`append()`는 항상 맨 뒤에 추가하고, `insert(1, ...)`은 1번 자리에 끼워 넣습니다. 원래 1번에 있던 바나나는 뒤로 한 칸 밀려납니다.
+## 정렬하기와 지우기
+|메서드|하는 일|
+|a.sort()|작은 순서로 정렬|
+|a.sort(reverse=True)|큰 순서로 정렬|
+|a.pop()|마지막 값을 꺼내며 삭제|
+|a.remove(값)|처음 나오는 그 값을 삭제|
+|a.clear()|모든 값을 삭제|
+```py
+scores = [85, 92, 78, 95]
+scores.sort()
+print(f'정렬된 점수: {scores}')
+
+last_item = scores.pop()
+scores.remove(85)
+print(f'꺼낸 점수: {last_item}')
+print(f'남은 점수: {scores}')
+
+scores.clear()
+print(f'리스트 초기화: {scores}')
+```
+#. `sort()`가 작은 순서로 정렬해 `[78, 85, 92, 95]`가 됩니다.
+#. `pop()`은 마지막 값 95를 리스트에서 빼내고, 그 값을 돌려줍니다. 그래서 `last_item`에 저장할 수 있습니다.
+#. `remove(85)`는 **번호가 아니라 값**으로 찾아 지웁니다. 이제 `[78, 92]`가 남습니다.
+#. `clear()`는 모두 지워 빈 리스트 `[]`로 만듭니다.
+[tip] `pop()`과 `remove()`가 헷갈리면 이렇게 구별하세요. `pop()`은 맨 뒤에서 꺼내 손에 쥐는 것이고, `remove()`는 이름을 불러 찾아 버리는 것입니다.
+## 반복문과 함께 쓰기
+리스트는 `for`와 함께 쓸 때 가장 편리합니다. 값이 7개든 700개든 코드는 똑같습니다. 일주일 온도의 평균을 구해 봅시다.
+```py
+temps = [27, 30, 32, 34, 29, 26, 25]
+sum_val = 0
+
+for t in temps :
+    sum_val += t
+
+print(f'평균 온도 : {sum_val / len(temps)}')
+```
+#. `sum_val`을 0으로 준비합니다.
+#. `for`가 온도를 앞에서부터 하나씩 꺼내 `t`에 담고, 그때마다 `sum_val`에 더합니다.
+#. 반복이 끝나면 합계 203을 개수 7로 나누어 평균 `29.0`을 출력합니다.
+`len(temps)`를 쓰면 온도가 늘어나도 코드를 고칠 필요가 없습니다. 7이라고 직접 적으면 개수가 바뀔 때마다 고쳐야 합니다.
+## 번호와 함께 꺼내기
+값과 함께 몇 번째인지도 필요하면 `enumerate()`를 사용합니다. `start=1`을 적으면 번호가 1부터 시작합니다.
+```py
+names = ["민지", "서준", "하은"]
+
+for i, name in enumerate(names, start=1):
+    print(f"{i}번 {name}")
+```
+## 리스트 컴프리헨션
+반복해서 새 리스트를 만드는 코드를 한 줄로 줄이는 방법입니다. 아래의 두 방법은 결과가 같습니다.
+```py
+numbers = [1, 2, 3, 4, 5, 6]
+
+# 방법 1: 반복문
+squares = []
+for n in numbers:
+    squares.append(n ** 2)
+print(squares)
+
+# 방법 2: 한 줄로
+print([n ** 2 for n in numbers])
+print([n for n in numbers if n % 2 == 0])  # 짝수만
+```
+`[n ** 2 for n in numbers]`는 "numbers에서 n을 하나씩 꺼내 제곱한 값을 모은다"라고 읽습니다. 처음에는 방법 1로 충분합니다.
+!! `b = a`는 복사가 아니라 같은 리스트에 이름을 하나 더 붙이는 것입니다. `b`를 바꾸면 `a`도 바뀝니다. 따로 쓰려면 `b = a.copy()`로 복사하세요. 값이 3개인 리스트에서 `a[3]`을 꺼내면 `IndexError`입니다. 마지막 번호는 2이기 때문입니다.
+?? `a = [10, 20, 30]`일 때 `a[1]`은 무엇인가요?
+- 10
++ 20
+- 30
+= 인덱스는 0부터 시작합니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a = [1, 2]
+a.append([3, 4])
+print(len(a))
+```
+- 4
++ 3
+- 2
+= `append()`는 리스트 `[3, 4]`를 하나의 값으로 추가합니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a = [1, 2, 3]
+b = a
+b[0] = 9
+print(a)
+```
+- [1, 2, 3]
++ [9, 2, 3]
+- 오류가 발생한다
+= `a`와 `b`는 같은 리스트를 가리킵니다.
+%% 최고 점수와 평균
+리스트 `scores`의 최고 점수와 평균을 한 줄에 하나씩 출력하세요.
+힌트: `max()`, `sum()`, `len()`을 사용할 수 있습니다.
+```start
+scores = [88, 92, 79, 61, 100]
+
+```
+```sol
+scores = [88, 92, 79, 61, 100]
+print(max(scores))
+print(sum(scores) / len(scores))
+```
+```case
+{"out":"100\n84.0"}
+```
+%% 80점 이상만 모으기
+점수들을 빈칸으로 구분해 한 줄로 입력받아, 80점 이상인 점수만 담은 리스트를 출력하세요.
+힌트: `list(map(int, input().split()))`으로 정수 리스트를 만든 뒤 골라 담습니다.
+```start
+scores = list(map(int, input("점수들: ").split()))
+result = []
+
+print(result)
+```
+```sol
+scores = list(map(int, input("점수들: ").split()))
+result = []
+for s in scores:
+    if s >= 80:
+        result.append(s)
+print(result)
+```
+```case
+{"in":["90 45 80 79 100"],"out":"[90, 80, 100]"}
+{"in":["10 20"],"out":"[]"}
+```
+
+@@ tuple|튜플|튜플|3
+> 튜플은 리스트처럼 여러 값을 순서대로 담지만, 한 번 만들면 바꿀 수 없습니다. 생년월일이나 좌표처럼 바뀌면 안 되는 값을 안전하게 묶어 둘 때 사용합니다.
+## 만들고 꺼내기
+소괄호 `( )` 안에 값을 적습니다. 꺼내는 방법은 리스트와 똑같이 대괄호 `[ ]`를 사용합니다.
+[box] 0:2026: | 1:12: | 2:30:
+```py
+date = (2026, 12, 30)
+print(date[0])
+print(date[1:])
+print(len(date))
+```
+만들 때는 소괄호, 꺼낼 때는 대괄호라는 점이 처음에는 헷갈릴 수 있습니다. 문자열, 리스트, 튜플 모두 **꺼낼 때는 항상 대괄호**라고 기억하세요.
+## 바꿀 수 없습니다
+리스트가 연필로 쓴 메모라면 튜플은 볼펜으로 쓴 서류와 같습니다. 값을 바꾸려 하면 오류가 납니다. 실행해서 메시지를 확인해 보세요.
+```py error
+point = (3, 5)
+print(point[0])
+point[0] = 10
+```
+`TypeError: 'tuple' object does not support item assignment`는 "튜플은 값을 바꾸는 기능을 지원하지 않습니다"라는 뜻입니다. `append()`나 `remove()`도 사용할 수 없습니다.
+불편해 보이지만 장점이기도 합니다. 실수로 값이 바뀌는 일을 막아 주므로, 다른 사람과 함께 만드는 프로그램에서 안전합니다.
+## 패킹과 언패킹
+여러 값을 하나로 묶는 것을 **패킹**, 묶인 값을 각각의 변수에 나누어 담는 것을 **언패킹**이라고 합니다. 택배 상자에 물건을 담고 푸는 것과 같습니다.
+```py
+student = "민지", 20, "컴퓨터공학과"
+name, age, major = student
+
+print(name)
+print(age)
+print(major)
+```
+#. 첫째 줄은 세 값을 하나의 튜플로 묶습니다. 괄호를 생략해도 쉼표가 있으면 튜플입니다.
+#. 둘째 줄은 튜플을 풀어 순서대로 `name`, `age`, `major`에 저장합니다.
+변수의 개수와 값의 개수가 같아야 합니다. 값이 3개인데 변수를 2개만 적으면 `ValueError`가 발생합니다.
+2장에서 `x, y = y, x`로 두 값을 맞바꾼 것도 사실은 튜플로 묶었다가 푼 것입니다.
+## 반복문에서 언패킹하기
+튜플이 여러 개 담긴 리스트를 반복할 때, 변수를 여러 개 적으면 값이 자동으로 나누어 들어갑니다.
+```py
+points = [(1, 2), (3, 4), (5, 6)]
+for x, y in points:
+    print(f"x={x}, y={y}")
+```
+첫 번째 반복에서는 `(1, 2)`를 꺼내 `x`에 1, `y`에 2를 저장합니다. 이 방법은 다음 장의 딕셔너리에서도 자주 사용합니다.
+## 리스트와 튜플 중 무엇을 쓸까요?
+|구분|리스트|튜플|
+|기호|[ ]|( )|
+|값 변경|가능|불가능|
+|알맞은 곳|장바구니, 점수 목록|좌표, 날짜, 설정값|
+내용이 늘거나 바뀔 수 있으면 리스트, 처음 정한 값을 그대로 쓰면 튜플을 고르세요. 고르기 어려우면 리스트를 써도 괜찮습니다. 서로 바꿀 때는 `list()`와 `tuple()`을 사용합니다.
+```py
+colors = ("빨강", "파랑")
+temp = list(colors)
+temp.append("초록")
+colors = tuple(temp)
+print(colors)
+```
+!! 값이 하나인 튜플에는 쉼표가 필요합니다. `(5)`는 계산할 때 쓰는 괄호로 보아 그냥 정수 5이고, `(5,)`가 튜플입니다.
+?? 튜플에 대한 설명으로 옳은 것은 무엇인가요?
+- append()로 값을 추가할 수 있다
++ 만든 뒤에는 값을 바꿀 수 없다
+- 인덱스로 값을 꺼낼 수 없다
+= 꺼내기는 되지만 변경, 추가, 삭제는 할 수 없습니다.
+?? `type((7))`의 결과는 무엇인가요?
++ <class 'int'>
+- <class 'tuple'>
+- <class 'list'>
+= 쉼표가 없으면 괄호는 계산 순서를 나타낼 뿐입니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a, b = (10, 20)
+print(b)
+```
+- 10
++ 20
+- (10, 20)
+= 순서대로 `a`에 10, `b`에 20이 저장됩니다.
+%% 날짜 나누기
+튜플 `birthday`를 언패킹하여 `3월 14일`을 출력하세요.
+힌트: 변수 두 개를 쉼표로 나열하고 `= birthday`를 적습니다.
+```start
+birthday = (3, 14)
+
+```
+```sol
+birthday = (3, 14)
+month, day = birthday
+print(f"{month}월 {day}일")
+```
+```case
+{"out":"3월 14일"}
+```
+```must
+=\s*birthday|birthday\[ => `birthday`에서 값을 꺼내 사용해 주세요.
+```
+%% 합격자 이름 출력
+`students`에는 (이름, 점수) 튜플이 들어 있습니다. 60점 이상인 학생의 이름을 한 줄에 하나씩 출력하세요.
+힌트: `for name, score in students:`로 언패킹하며 반복합니다.
+```start
+students = [("민지", 85), ("서준", 52), ("하은", 60), ("도윤", 47)]
+
+```
+```sol
+students = [("민지", 85), ("서준", 52), ("하은", 60), ("도윤", 47)]
+for name, score in students:
+    if score >= 60:
+        print(name)
+```
+```case
+{"out":"민지\n하은"}
+```
+```must
+for => 반복문을 사용해 주세요.
+```
+
+@@ dict|딕셔너리|딕셔너리|3
+> 딕셔너리는 이름표와 값을 짝지어 담습니다. 사전에서 단어로 뜻을 찾듯이, 번호 대신 이름표로 값을 찾습니다. dictionary가 바로 '사전'이라는 뜻입니다.
+## 리스트와 무엇이 다른가요?
+리스트에서 부산의 대표 음식을 찾으려면 몇 번째에 있는지 알아야 합니다. 딕셔너리에서는 '부산'이라고 부르기만 하면 됩니다. 이때 이름표를 **키(key)**, 그 안에 든 내용을 **값(value)**이라고 합니다.
+[box] 부산:밀면: | 전주:비빔밥: | 춘천:닭갈비:
+중괄호 `{ }` 안에 `키: 값`을 적고, 짝과 짝 사이는 쉼표로 나눕니다.
+```py
+food = {'부산': '밀면', '전주': '비빔밥', '춘천': '닭갈비'}
+print(food['부산'])
+
+food['안동'] = '찜닭'
+print(food.get('서울', '없는 메뉴입니다.'))
+print(food)
+```
+#. `food['부산']`은 키가 '부산'인 값 `밀면`을 꺼냅니다. 대괄호 안에 번호가 아니라 키를 적습니다.
+#. `food['안동'] = '찜닭'`은 없던 키이므로 새로 추가됩니다.
+#. `food.get('서울', '없는 메뉴입니다.')`는 '서울'을 찾고, 없으면 뒤에 적은 문장을 대신 돌려줍니다.
+#. 마지막에 전체를 출력하면 안동이 추가된 것을 볼 수 있습니다.
+[tip] `food['서울']`처럼 없는 키를 대괄호로 꺼내면 오류가 나며 프로그램이 멈춥니다. 키가 있는지 확실하지 않으면 `get()`이 안전합니다.
+## 추가, 변경, 삭제
+없는 키에 값을 저장하면 **추가**, 이미 있는 키에 저장하면 **변경**됩니다. 코드 모양은 똑같습니다.
+```py
+prices = {"커피": 4500, "녹차": 4000}
+prices["주스"] = 5500    # 추가
+prices["커피"] = 4800    # 변경
+del prices["녹차"]       # 삭제
+
+print(prices)
+print("녹차" in prices)  # 키가 있는지 검사
+```
+같은 키는 두 번 들어갈 수 없습니다. 그래서 커피에 4800을 저장하면 4500이 사라지고 새 가격이 됩니다. `in`은 값이 아니라 **키**가 있는지 검사합니다.
+## 반복해서 꺼내기
+딕셔너리를 `for`에 넣으면 키가 하나씩 나옵니다. 키로 값을 찾아 함께 출력해 봅시다.
+```py
+bread = {'왕밤빵': 2000, '단팥빵': 2000, '에그타르트': 3000}
+
+for k in bread:
+    print(f'메뉴: {k}, 가격: {bread[k]}원')
+
+for name, price in bread.items():
+    print(name, price)
+```
+첫 번째 반복에서 `k`는 '왕밤빵'이고, `bread[k]`는 `bread['왕밤빵']`과 같으므로 2000입니다. 아래쪽처럼 `items()`를 쓰면 키와 값이 한 번에 나와 더 간단합니다.
+|메서드|꺼내는 것|
+|bread.keys()|키만|
+|bread.values()|값만|
+|bread.items()|키와 값을 함께|
+## 활용: 유람선 티켓 예매
+지금까지 배운 입력, 형 변환, 딕셔너리, f-문자열을 모두 사용하는 프로그램입니다. 목적지는 `제주도`, 좌석은 `2등석`, 수량은 `3`으로 입력해 보세요.
+```py
+price = {
+    "1등석": 50000,
+    "2등석": 30000
+}
+
+name = input("이름을 입력하세요: ")
+print(f"{name}님, 유람선 티켓 판매 사이트에 오신 것을 환영합니다.")
+
+destination = input("목적지를 선택하세요 (제주도 / 울릉도): ")
+
+print("좌석별 가격 안내")
+print(f"1등석: {price['1등석']}원")
+print(f"2등석: {price['2등석']}원")
+
+seat = input("좌석을 선택하세요 (1등석 / 2등석): ")
+count = int(input("구매할 티켓 수를 입력하세요: "))
+
+total = price[seat] * count
+
+print(f"{destination}행 {seat} 티켓 {count}장 구매")
+print(f"총 결제 금액: {total}원")
+```
+#. 좌석 등급을 키, 가격을 값으로 하는 딕셔너리를 만듭니다. 길면 여러 줄로 나누어 적어도 됩니다.
+#. 사용자가 "2등석"을 입력하면 `seat`에 저장됩니다.
+#. `price[seat]`은 `price["2등석"]`과 같으므로 30000입니다. 입력한 글자를 그대로 키로 사용하는 것이 핵심입니다.
+#. 여기에 수량 3을 곱해 90000원이 됩니다.
+딕셔너리를 쓰지 않았다면 `if`로 좌석마다 가격을 따로 정해야 합니다. 좌석 종류가 늘어나도 딕셔너리에 한 줄만 추가하면 됩니다.
+## 활용: 개수 세기
+항목별로 몇 번 나왔는지 셀 때 딕셔너리가 유용합니다.
+```py
+votes = ["사과", "배", "사과", "감", "사과", "배"]
+result = {}
+
+for v in votes:
+    result[v] = result.get(v, 0) + 1
+
+print(result)
+```
+`result.get(v, 0)`은 지금까지 센 횟수를 가져오고, 처음 나온 항목이면 0을 가져옵니다. 거기에 1을 더해 다시 저장합니다. 사과가 나올 때마다 1, 2, 3으로 늘어납니다.
+!! 없는 키를 `food["서울"]`처럼 꺼내면 `KeyError`가 발생합니다. 유람선 예제에서 "3등석"이나 "1 등석"을 입력해도 같은 오류가 납니다. `get()`을 쓰거나 `in`으로 먼저 확인하세요. 또 f-문자열을 큰따옴표로 감쌌다면 안쪽 키는 작은따옴표로 적는 것이 안전합니다.
+?? `d = {"a": 1, "b": 2}`에서 값 2를 꺼내는 코드는 무엇인가요?
+- d[1]
++ d["b"]
+- d.b
+= 딕셔너리는 번호가 아니라 키로 값을 찾습니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+d = {"x": 1}
+d["x"] = 5
+d["y"] = 7
+print(len(d))
+```
+- 1
++ 2
+- 3
+= `x`는 값만 바뀌고 `y`가 추가되어 짝은 모두 2개입니다.
+?? 키가 없어도 오류가 나지 않는 코드는 무엇인가요?
++ d.get("z")
+- d["z"]
+- del d["z"]
+= `get()`은 키가 없으면 `None`을 돌려줍니다.
+%% 메뉴 가격 찾기
+메뉴 이름을 입력받아 가격을 `4500원`처럼 출력하고, 없는 메뉴면 `없는 메뉴입니다.`를 출력하세요.
+힌트: `if name in menu:`로 키가 있는지 확인합니다.
+```start
+menu = {"커피": 4500, "녹차": 4000, "주스": 5500}
+name = input("메뉴: ")
+
+```
+```sol
+menu = {"커피": 4500, "녹차": 4000, "주스": 5500}
+name = input("메뉴: ")
+if name in menu:
+    print(f"{menu[name]}원")
+else:
+    print("없는 메뉴입니다.")
+```
+```case
+{"in":["커피"],"out":"4500원"}
+{"in":["주스"],"out":"5500원"}
+{"in":["우유"],"out":"없는 메뉴입니다."}
+```
+%% 글자 수 세기
+영어 단어를 입력받아 각 글자가 몇 번 나오는지 처음 나온 순서대로 `a: 3`처럼 한 줄에 하나씩 출력하세요.
+힌트: 위의 '개수 세기' 예제를 문자열에 적용해 보세요.
+```start
+word = input("단어: ")
+count = {}
+
+```
+```sol
+word = input("단어: ")
+count = {}
+for ch in word:
+    count[ch] = count.get(ch, 0) + 1
+for ch, n in count.items():
+    print(f"{ch}: {n}")
+```
+```case
+{"in":["banana"],"out":"b: 1\na: 3\nn: 2"}
+{"in":["see"],"out":"s: 1\ne: 2"}
+```
+
+@@ set|세트|세트|3
+> 세트는 중복 없이 값을 담는 자료형입니다. 수학 시간에 배운 '집합'과 같습니다. 중복을 없애거나 두 모임의 공통점을 찾을 때 편리합니다.
+## 중복이 사라집니다
+중괄호 `{ }`에 값만 적거나, 리스트를 `set()`에 넣어 만듭니다. 같은 값이 여러 번 있어도 하나만 남습니다.
+```py
+numbers = {3, 1, 2, 3, 1}
+print(numbers)
+print(len(numbers))
+
+names = ["민지", "서준", "민지", "하은"]
+unique = set(names)
+print(len(unique), "명")
+```
+행사 참가 명단에 민지가 두 번 적혀 있어도 세트로 바꾸면 한 번만 셉니다. 그래서 실제 참가자는 3명입니다.
+[tip] 딕셔너리도 중괄호를 쓰지만 `키: 값`처럼 콜론이 있습니다. 콜론이 없으면 세트입니다.
+## 순서가 없습니다
+세트는 주머니에 구슬을 담은 것과 같아서 몇 번째라는 순서가 없습니다. 그래서 `unique[0]`처럼 번호로 꺼낼 수 없고, 출력할 때 순서도 정해져 있지 않습니다. 정렬된 결과가 필요하면 `sorted()`로 감싸 리스트로 만드세요.
+```py
+colors = {"빨강", "파랑", "노랑"}
+print(sorted(colors))
+
+for c in sorted(colors):
+    print(c)
+```
+## 추가와 삭제
+|메서드|하는 일|
+|s.add(값)|추가(이미 있으면 그대로)|
+|s.discard(값)|삭제(없어도 오류 없음)|
+|s.remove(값)|삭제(없으면 KeyError)|
+```py
+tags = {"파이썬", "코딩"}
+tags.add("기초")
+tags.add("코딩")
+tags.discard("없는 값")
+
+print(sorted(tags))
+print("기초" in tags)
+```
+"코딩"은 이미 있으므로 다시 추가해도 달라지지 않습니다. 리스트는 `append()`, 세트는 `add()`를 쓴다는 점을 구별하세요.
+## 두 모임 비교하기
+축구 동아리와 테니스 동아리의 회원을 비교한다고 생각해 봅시다.
+|연산|기호|뜻|
+|합집합|A | B|A 또는 B에 있는 값 모두|
+|교집합|A & B|양쪽에 모두 있는 값|
+|차집합|A - B|A에만 있는 값|
+|대칭 차집합|A ^ B|한쪽에만 있는 값|
+```py
+soccer = {"민지", "서준", "하은"}
+tennis = {"서준", "하은", "도윤"}
+
+print("모두:", sorted(soccer | tennis))
+print("둘 다:", sorted(soccer & tennis))
+print("축구만:", sorted(soccer - tennis))
+print("하나만:", sorted(soccer ^ tennis))
+```
+서준과 하은은 양쪽에 있으므로 `&`의 결과에 나옵니다. `soccer - tennis`는 축구 회원에서 테니스 회원을 빼므로 민지만 남습니다. 순서를 바꾸어 `tennis - soccer`로 하면 도윤이 남습니다.
+## 네 가지 자료형 정리
+|자료형|기호|순서|변경|중복|
+|리스트|[ ]|있음|가능|가능|
+|튜플|( )|있음|불가능|가능|
+|딕셔너리|{키: 값}|입력한 순서|가능|키는 불가능|
+|세트|{ }|없음|가능|불가능|
+어떤 것을 쓸지 고민될 때는 이렇게 생각해 보세요.
+* 순서대로 담고 자주 바꾼다면 **리스트**
+* 바뀌면 안 되는 값이라면 **튜플**
+* 이름표로 찾고 싶다면 **딕셔너리**
+* 중복을 없애거나 공통점을 찾는다면 **세트**
+!! 빈 세트는 `set()`으로 만듭니다. `{}`는 빈 **딕셔너리**입니다. 또 세트를 출력한 순서가 실행할 때마다 달라져도 오류가 아닙니다. 원래 순서가 없기 때문입니다.
+?? `len({1, 1, 2, 2, 3})`의 결과는 무엇인가요?
+- 5
++ 3
+- 2
+= 중복이 사라져 1, 2, 3만 남습니다.
+?? `{1, 2, 3} & {2, 3, 4}`의 결과는 무엇인가요?
++ {2, 3}
+- {1, 2, 3, 4}
+- {1}
+= `&`는 양쪽에 모두 있는 값을 구하는 교집합입니다.
+?? 빈 세트를 만드는 코드는 무엇인가요?
+- {}
++ set()
+- []
+= `{}`는 딕셔너리, `[]`는 리스트입니다.
+%% 서로 다른 수의 개수
+빈칸으로 구분된 정수들을 입력받아 서로 다른 수가 몇 개인지 출력하세요.
+힌트: 정수로 바꾼 뒤 `set()`으로 중복을 없애고 `len()`으로 셉니다.
+```start
+numbers = input("정수들: ").split()
+
+```
+```sol
+numbers = map(int, input("정수들: ").split())
+print(len(set(numbers)))
+```
+```case
+{"in":["1 2 2 3 3 3"],"out":"3"}
+{"in":["7 7 7"],"out":"1"}
+{"in":["10 20 30"],"out":"3"}
+```
+%% 함께 가능한 요일
+두 사람이 모두 가능한 요일을 정렬하여 리스트로 출력하세요.
+힌트: 교집합 `&`을 구하고 `sorted()`로 감싸면 정렬된 리스트가 됩니다.
+```start
+minji = {"월", "수", "금"}
+seojun = {"화", "수", "금"}
+
+```
+```sol
+minji = {"월", "수", "금"}
+seojun = {"화", "수", "금"}
+print(sorted(minji & seojun))
+```
+```case
+{"out":"['금', '수']"}
+```
+
+@@ functions|함수|함수|4
+> 함수는 특정한 일을 하는 코드를 묶어 이름을 붙인 것입니다. 지금까지 쓴 `print()`, `input()`, `len()`이 모두 함수입니다. 이 장에서는 파이썬이 미리 만들어 둔 **내장 함수**를 알아봅니다.
+## 함수는 믹서기와 같습니다
+믹서기에 과일을 넣으면 주스가 나옵니다. 안에서 칼날이 어떻게 도는지 몰라도 사용할 수 있습니다. 함수도 값을 넣으면 정해진 일을 하고 결과를 내보냅니다.
+|용어|뜻|len("파이썬")에서|
+|함수 이름|무슨 일을 하는지|len|
+|인수|함수에 넣는 값|"파이썬"|
+|반환값|함수가 돌려주는 결과|3|
+|호출|함수를 실행하는 것|len("파이썬")이라고 적는 것|
+```py
+size = len("파이썬")
+print(size)
+print(size * 10)
+```
+`len("파이썬")`이 실행되면 그 자리가 결과인 3으로 바뀐다고 생각하면 됩니다. 그래서 `size = 3`과 같아지고, `size`로 계산도 할 수 있습니다.
+## 자주 쓰는 내장 함수
+|함수|하는 일|예|결과|
+|len()|개수|len([5, 6])|2|
+|sum()|합계|sum([1, 2, 3])|6|
+|max(), min()|최댓값, 최솟값|max(3, 9, 4)|9|
+|abs()|절댓값|abs(-7)|7|
+|round()|반올림|round(3.14159, 2)|3.14|
+|sorted()|정렬된 새 리스트|sorted([3, 1, 2])|[1, 2, 3]|
+```py
+data = [23, 8, 42, 15]
+
+print("개수:", len(data))
+print("합계:", sum(data))
+print("최대:", max(data), "최소:", min(data))
+print("정렬:", sorted(data))
+print("평균:", round(sum(data) / len(data), 1))
+```
+9장에서는 온도의 합을 반복문으로 구했습니다. `sum()`을 쓰면 같은 일을 한 줄로 할 수 있습니다. 내장 함수를 알아 두면 코드가 짧아지고 실수도 줄어듭니다.
+마지막 줄은 함수를 겹쳐 썼습니다. 안쪽부터 읽어 보세요.
+#. `sum(data)`는 88, `len(data)`는 4입니다.
+#. 88을 4로 나누면 22.0입니다.
+#. `round(22.0, 1)`이 소수점 아래 한 자리까지 반올림합니다.
+[tip] 파이썬의 `round()`는 정확히 가운데(.5)일 때 짝수 쪽으로 반올림합니다. 그래서 `round(2.5)`는 3이 아니라 2입니다.
+## 짝지어 주는 zip()
+이름과 점수가 서로 다른 리스트에 있을 때, `zip()`은 같은 위치의 값끼리 짝을 지어 줍니다. 옷의 지퍼가 양쪽 이를 하나씩 맞물리는 모습을 떠올려 보세요.
+```py
+names = ["민지", "서준", "하은"]
+scores = [90, 85, 77]
+
+for name, score in zip(names, scores):
+    print(name, score)
+```
+## 모두 바꿔 주는 map()
+`map(함수, 목록)`은 목록의 모든 값에 같은 함수를 적용합니다. 문자열로 된 숫자들을 한꺼번에 정수로 바꿀 때 많이 씁니다.
+```py
+texts = ["1", "2", "3"]
+numbers = list(map(int, texts))
+print(numbers)
+print(sum(numbers))
+```
+`map(int, texts)`에서 `int` 뒤에 괄호를 붙이지 않는다는 점에 주의하세요. 지금 실행하라는 것이 아니라 "이 함수를 사용하라"고 이름만 알려 주는 것입니다. 결과를 리스트로 보려면 `list()`로 감쌉니다.
+## 함수와 메서드의 차이
+함수는 `len(a)`처럼 혼자 부르고, 메서드는 `a.append(1)`처럼 값 뒤에 점을 찍어 부릅니다. 정렬에는 두 가지가 모두 있어 헷갈리기 쉽습니다.
+```py
+a = [3, 1, 2]
+b = sorted(a)
+print(a, b)
+
+a.sort()
+print(a)
+```
+|구분|sorted(a)|a.sort()|
+|종류|함수|메서드|
+|원본|그대로 둠|바뀜|
+|돌려주는 값|정렬된 새 리스트|없음(None)|
+원본을 남겨 두고 싶으면 `sorted()`, 원본 자체를 정렬하려면 `sort()`를 사용합니다.
+!! `sum = 10`처럼 내장 함수 이름을 변수로 쓰면 그 뒤로 `sum()`을 쓸 수 없습니다. `total`이나 `sum_val` 같은 다른 이름을 사용하세요. 또 `a = a.sort()`라고 적으면 `a`가 `None`이 되어 버립니다.
+?? `round(2.718, 1)`의 결과는 무엇인가요?
++ 2.7
+- 2.72
+- 3
+= 두 번째 인수는 남길 소수점 아래 자릿수입니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+a = [3, 1, 2]
+sorted(a)
+print(a)
+```
+- [1, 2, 3]
++ [3, 1, 2]
+- None
+= `sorted()`는 원본을 바꾸지 않고 새 리스트를 돌려줍니다.
+?? `len("Hi there")`의 결과는 무엇인가요?
+- 7
++ 8
+- 2
+= 빈칸도 한 글자로 셉니다.
+%% 최대와 최소의 차이
+빈칸으로 구분된 정수들을 입력받아 최댓값과 최솟값의 차이를 출력하세요.
+힌트: `max()`에서 `min()`을 뺍니다. `map()`의 결과는 한 번만 쓸 수 있으니 `list()`로 감싸 주세요.
+```start
+numbers = list(map(int, input("정수들: ").split()))
+
+```
+```sol
+numbers = list(map(int, input("정수들: ").split()))
+print(max(numbers) - min(numbers))
+```
+```case
+{"in":["3 9 4"],"out":"6"}
+{"in":["-5 5"],"out":"10"}
+```
+%% 과목별 점수표
+`zip()`을 사용해 `국어: 90점`처럼 한 줄에 하나씩 출력하고, 마지막 줄에 `평균: 84.3점`을 소수점 첫째 자리까지 출력하세요.
+힌트: 평균은 반복이 끝난 뒤 `{값:.1f}`로 출력합니다.
+```start
+subjects = ["국어", "영어", "수학"]
+scores = [90, 75, 88]
+
+```
+```sol
+subjects = ["국어", "영어", "수학"]
+scores = [90, 75, 88]
+for sub, sc in zip(subjects, scores):
+    print(f"{sub}: {sc}점")
+print(f"평균: {sum(scores) / len(scores):.1f}점")
+```
+```case
+{"out":"국어: 90점\n영어: 75점\n수학: 88점\n평균: 84.3점"}
+```
+```must
+zip\( => `zip()`을 사용해 주세요.
+```
+
+@@ def|함수(사용자 지정)|사용자 함수|4
+> 필요한 함수가 없으면 직접 만듭니다. 여러 번 쓰는 코드를 함수로 묶으면 중복이 줄고, 고칠 때도 한 곳만 고치면 됩니다.
+## def로 만들기
+`def`는 define(정의하다)을 줄인 말입니다. `def 함수이름():` 아래에 실행할 코드를 들여 씁니다.
+```py
+def greet():
+    print("안녕하세요.")
+    print("반갑습니다.")
+
+greet()
+greet()
+```
+#. `def greet():`부터 들여 쓴 두 줄까지가 함수입니다. 여기까지는 만들기만 할 뿐 아무것도 출력되지 않습니다.
+#. `greet()`라고 이름을 부르면 그때 안의 코드가 실행됩니다.
+#. 두 번 불렀으므로 인사말이 두 번 나옵니다.
+함수를 만드는 것은 요리법을 적어 두는 것이고, 호출하는 것은 그 요리법대로 요리하는 것입니다. 적어 두기만 해서는 음식이 나오지 않습니다.
+같은 모양을 여러 번 출력할 때도 함수가 편리합니다. 구분선을 그리는 함수를 만들어 봅시다.
+```py
+# line 함수 정의
+def line():
+    print('-' * 20)
+    print()
+
+# line 함수 호출
+line()
+print("함수 호출이 끝났습니다.")
+line()
+```
+`'-' * 20`은 `-`를 20번 이어 붙인 문자열입니다. 선의 모양을 바꾸고 싶으면 함수 안의 한 줄만 고치면 됩니다. `'-'`를 `'*'`로 바꾸어 실행해 보세요. 두 선이 함께 바뀝니다.
+## 매개변수: 값을 받는 자리
+괄호 안에 변수를 적어 두면 호출할 때 값을 전달받을 수 있습니다. 이 변수를 **매개변수**라고 합니다.
+```py
+def greet(name):
+    print(f"{name}님, 안녕하세요.")
+
+greet("민지")
+greet("서준")
+```
+`greet("민지")`를 실행하면 `name`에 "민지"가 저장된 채로 함수가 실행됩니다. 같은 함수로 여러 사람에게 인사할 수 있습니다.
+매개변수는 여러 개 만들 수 있고, 쉼표로 나누어 적습니다. 앞에서 만든 `line()`이 선의 길이와 모양을 받도록 고쳐 보겠습니다.
+```py
+def line(width, ch):
+    print(ch * width)
+
+line(50, '-')
+line(30, '=')
+```
+#. `line(50, '-')`를 호출하면 적은 순서대로 `width`에 50, `ch`에 `'-'`가 들어갑니다.
+#. 함수 안에서 `'-' * 50`이 계산되어 긴 선이 그려집니다.
+#. `line(30, '=')`은 같은 함수로 모양과 길이가 다른 선을 그립니다.
+[tip] 값을 넘기는 쪽의 50과 `'-'`를 **인수**, 함수에서 받는 쪽의 `width`와 `ch`를 **매개변수**라고 합니다. 처음에는 구별하지 않아도 괜찮습니다.
+## return: 결과 돌려주기
+`return`은 결과를 함수를 부른 곳으로 돌려주고 함수를 끝냅니다.
+```py
+def add(a, b):
+    result = a + b
+    return result
+
+x = add(3, 5)
+print(x)
+print(add(10, 20) * 2)
+```
+#. `add(3, 5)`를 호출하면 `a`에 3, `b`에 5가 순서대로 들어갑니다.
+#. 함수 안에서 8을 계산하고 `return`으로 돌려줍니다.
+#. 돌려받은 8이 `x`에 저장됩니다.
+#. 마지막 줄은 `add(10, 20)`이 30으로 바뀐 뒤 2를 곱해 60이 됩니다.
+## print와 return은 다릅니다
+많은 초보자가 여기서 헷갈립니다. `print()`는 화면에 **보여 주기만** 하고, `return`은 값을 **건네줍니다**. 친구가 답을 말로만 알려 주는 것과, 쪽지에 적어 주는 것의 차이입니다. 쪽지가 있어야 나중에 다시 쓸 수 있습니다.
+```py
+def show(n):
+    print(n * 2)
+
+def double(n):
+    return n * 2
+
+a = show(5)
+b = double(5)
+print("show의 반환값:", a)
+print("double의 반환값:", b)
+```
+`show(5)`는 화면에 10을 보여 주지만 돌려주는 값이 없어 `a`는 `None`입니다. `None`은 '값이 없음'을 뜻합니다. 결과로 계산을 이어 가야 한다면 `return`을 사용하세요.
+## 함수의 네 가지 모양
+매개변수와 `return`은 필요할 때만 씁니다. 그래서 함수는 다음 네 가지 모양이 됩니다.
+|함수|받는 값|돌려주는 값|하는 일|
+|func1()|없음|없음|정해진 글자 출력|
+|func2(x)|있음|없음|받은 값 출력|
+|func3()|없음|있음|정해진 값 돌려주기|
+|func4(a, b)|있음|있음|계산해서 돌려주기|
+```py
+def func1():
+    print('Hello')
+
+def func2(x):
+    print(x)
+
+def func3():
+    return "Hi"
+
+def func4(a, b):
+    return a + b
+
+func1()
+func2("Hi")
+print(func3())
+print(func4(1, 2))
+```
+`func1()`과 `func2("Hi")`는 함수 안에서 직접 출력하므로 부르기만 하면 됩니다. `func3()`과 `func4(1, 2)`는 값을 돌려주기만 하므로, 화면에서 보려면 `print()`로 감싸야 합니다. 마지막 줄의 `print()`를 지우고 실행하면 3이 보이지 않습니다.
+## 활용: BMI 계산 함수
+몸무게(kg)와 키(cm)를 받아 체질량지수(BMI)를 돌려주는 함수입니다. BMI는 몸무게를 **미터 단위 키의 제곱**으로 나눈 값입니다.
+```py
+def calcBMI(weight, height):
+    # height는 cm 단위이므로 m로 변환
+    bmi = weight / (height / 100) ** 2
+    return bmi
+
+result = calcBMI(80, 180)
+print(f'BMI:{result:.2f}')
+```
+#. `calcBMI(80, 180)`에서 `weight`는 80, `height`는 180이 됩니다.
+#. `height / 100`으로 180cm를 1.8m로 바꿉니다. 괄호가 있으므로 이 계산이 가장 먼저입니다.
+#. 1.8을 제곱한 3.24로 80을 나누어 약 24.69를 얻고 `return`으로 돌려줍니다.
+#. 돌려받은 값을 `result`에 저장하고, `:.2f`로 소수점 아래 둘째 자리까지 출력합니다.
+복잡한 계산식을 함수 안에 넣어 두면, 쓰는 사람은 식을 몰라도 몸무게와 키만 넣으면 됩니다.
+## 활용: 배송비 계산 함수
+7장에서 만든 배송비 계산을 함수로 바꾸어 봅시다. 한 번 만들어 두면 여러 주문에 다시 쓸 수 있습니다.
+```py
+def get_fee(region, price):
+    if region == "제주도":
+        return 0 if price >= 100000 else 8000
+    return 0 if price >= 50000 else 3000
+
+print(get_fee("제주도", 70000))
+print(get_fee("부산", 70000))
+print(get_fee("서울", 20000))
+```
+지역이 제주도이면 첫 `return`에서 함수가 끝나므로 아래 줄은 실행되지 않습니다. 그래서 `else`를 쓰지 않아도 됩니다.
+## 이름을 써서 전달하기
+매개변수가 많으면 순서가 헷갈리기 쉽습니다. 이때 `이름=값` 형태로 적으면 순서가 바뀌어도 제자리에 들어갑니다. 아르바이트 정보를 출력하는 함수로 확인해 봅시다.
+```py
+def workinfo(name, money):
+    print('가게:', name)
+    print('시급:', money, '원')
+    print('시간: 오전 10시 ~ 오후 5시')
+    print('요일: 월~금요일')
+
+workinfo('김밥낙원', 8720)
+print()
+
+# 매개변수 이름을 직접 써 주면 순서가 바뀌어도 괜찮습니다.
+workinfo(money=8720, name='김밥낙원')
+```
+두 호출의 결과는 똑같습니다. 이름을 쓰지 않고 `workinfo(8720, '김밥낙원')`처럼 순서만 바꾸면 가게 이름이 8720으로 나옵니다. 오류가 나지 않아 더 찾기 어려운 실수이니 직접 실행해 확인해 보세요.
+## 기본값 정해 두기
+매개변수에 기본값을 정해 두면 호출할 때 생략할 수 있습니다. 바꾸고 싶은 것만 이름을 써서 전달하면 됩니다.
+```py
+def order(menu, count=1, ice=True):
+    temp = "아이스" if ice else "따뜻한"
+    return f"{temp} {menu} {count}잔"
+
+print(order("커피"))
+print(order("커피", 3))
+print(order("녹차", ice=False))
+```
+|호출|menu|count|ice|
+|order("커피")|커피|1(기본값)|True(기본값)|
+|order("커피", 3)|커피|3|True(기본값)|
+|order("녹차", ice=False)|녹차|1(기본값)|False|
+## 값을 여러 개 돌려주기
+`return`에 쉼표로 여러 값을 적으면 튜플로 묶여 돌아옵니다. 10장에서 배운 언패킹으로 나누어 받으면 됩니다.
+```py
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 1])
+print("최소:", low)
+print("최대:", high)
+```
+## 함수 안의 변수는 밖에서 쓸 수 없습니다
+함수 안에서 만든 변수를 **지역 변수**, 밖에서 만든 변수를 **전역 변수**라고 합니다. 이름이 같아도 서로 다른 변수입니다.
+```py
+total = 100
+
+def calc():
+    total = 5
+    return total
+
+print(calc())
+print(total)
+```
+함수 안에서 `total = 5`를 저장해도 밖의 `total`은 100 그대로입니다. 지역 변수는 함수가 끝나면 사라지므로, 필요한 값은 `return`으로 돌려받으세요.
+!! 함수를 만드는 코드는 호출하는 코드보다 위에 있어야 합니다. 또 `return` 아래에 적은 코드는 실행되지 않습니다. 호출할 때 괄호를 빠뜨려 `greet`라고만 적으면 함수가 실행되지 않습니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+def f(x):
+    return x + 1
+
+print(f(f(3)))
+```
+- 4
++ 5
+- 6
+= 안쪽 `f(3)`이 4를 돌려주고, `f(4)`가 5를 돌려줍니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+def g(x):
+    x * 2
+
+print(g(4))
+```
+- 8
++ None
+- 오류가 발생한다
+= `return`이 없으므로 `None`을 돌려줍니다.
+?? `def power(a, b=2): return a ** b`일 때 `power(3)`의 결과는 무엇인가요?
+- 오류가 발생한다
++ 9
+- 6
+= `b`를 생략해 기본값 2가 쓰이고, 3의 제곱인 9가 됩니다.
+%% 직사각형 넓이 함수
+가로와 세로를 받아 넓이를 **반환**하는 함수 `area(width, height)`를 만드세요. 채점할 때 여러 값으로 함수를 호출합니다.
+힌트: `print()`가 아니라 `return`을 사용합니다.
+```start
+def area(width, height):
+
+
+print(area(3, 4))
+```
+```sol
+def area(width, height):
+    return width * height
+
+print(area(3, 4))
+```
+```case
+{"after":"print('---')\nprint(area(5, 6))\nprint(area(10, 0.5))","out":"30\n5.0","tail":1}
+```
+```must
+return => `return`으로 값을 돌려주세요.
+```
+%% 소수 판별 함수
+소수이면 `True`, 아니면 `False`를 반환하는 함수 `is_prime(n)`을 만드세요. 1 이하는 소수가 아닙니다.
+힌트: 2부터 n-1까지 나누어 보고 나누어떨어지는 수가 있으면 바로 `return False`를 합니다.
+```start
+def is_prime(n):
+
+
+print(is_prime(7))
+```
+```sol
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+print(is_prime(7))
+```
+```case
+{"after":"print('---')\nprint([n for n in range(-1, 31) if is_prime(n)])","out":"[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]","tail":1}
+{"after":"print('---')\nprint(is_prime(1), is_prime(49), is_prime(97))","out":"False False True","tail":1}
+```
+
+@@ modules|모듈과 라이브러리|모듈|4
+> 모듈은 함수와 변수를 모아 둔 파일입니다. 공구함에서 필요한 공구를 꺼내 쓰듯, 다른 사람이 만든 기능을 가져와 바로 사용할 수 있습니다.
+## 왜 모듈을 사용하나요?
+제곱근을 구하거나 무작위 숫자를 뽑는 코드를 처음부터 만들기는 어렵습니다. 파이썬에는 이런 기능이 이미 준비되어 있습니다. 다만 항상 모두 불러오면 무거우므로, 필요할 때 `import`로 가져와 사용합니다.
+## import로 가져오기
+|방법|사용|특징|
+|import math|math.sqrt(16)|어디서 왔는지 분명함|
+|from math import sqrt|sqrt(16)|짧게 쓸 수 있음|
+|import math as m|m.sqrt(16)|긴 이름을 별명으로 줄임|
+```py
+import math
+
+print(math.pi)
+print(math.sqrt(16))
+print(math.ceil(3.2))
+print(math.floor(3.8))
+```
+#. `import math`는 수학 기능이 담긴 공구함을 가져옵니다. 보통 코드의 맨 위에 적습니다.
+#. `math.sqrt(16)`은 "math 안에 있는 sqrt를 사용한다"는 뜻입니다. 점(`.`)을 '~의'로 읽으면 쉽습니다. 결과는 16의 제곱근 `4.0`입니다.
+#. `ceil`은 천장이라는 뜻으로 올림, `floor`는 바닥이라는 뜻으로 내림입니다. 결과는 각각 `4`와 `3`입니다.
+표의 나머지 두 방법도 사용해 봅시다. 별명을 붙이면 `m.`으로 짧게 부를 수 있고, 필요한 것만 골라 가져오면 앞에 아무것도 붙이지 않습니다.
+```py
+import math as m
+print('제곱근:', m.sqrt(16))
+
+from math import sqrt, pi
+print('루트 4는', sqrt(4))
+print('원주율은', pi)
+```
+[tip] 가져온 방법에 따라 부르는 방법도 달라집니다. `import math as m`으로 가져왔다면 `m.sqrt()`, `from math import sqrt`로 가져왔다면 `sqrt()`라고 적어야 합니다.
+## random: 무작위 값 뽑기
+게임이나 추첨 프로그램에 사용합니다. 실행할 때마다 결과가 달라지므로 여러 번 실행해 보세요.
+|함수|하는 일|
+|random.random()|0 이상 1 미만의 실수 하나|
+|random.randint(1, 6)|1부터 6까지의 정수 하나|
+|random.choice(목록)|목록에서 하나 고르기|
+|random.sample(목록, 개수)|겹치지 않게 여러 개 고르기|
+|random.shuffle(목록)|목록의 순서 섞기|
+```py
+import random
+
+# 0 이상 1 미만의 임의의 실수 출력
+print('임의의 실수:', random.random())
+
+# 1 이상 10 이하의 임의의 정수 출력
+print('임의의 정수:', random.randint(1, 10))
+```
+`random.random()`은 괄호 안에 아무것도 넣지 않습니다. 이제 주사위와 메뉴 뽑기, 추첨을 만들어 봅시다.
+```py
+import random
+
+print("주사위:", random.randint(1, 6))
+print("오늘의 메뉴:", random.choice(["김밥", "라면", "비빔밥"]))
+print("추첨:", sorted(random.sample(range(1, 46), 6)))
+```
+[tip] `randint(1, 6)`은 끝 번호 6을 **포함**합니다. 끝 번호를 포함하지 않는 `range()`와 다르니 주의하세요.
+## datetime: 날짜 계산하기
+며칠이 지났는지 직접 세려면 달마다 날수가 달라 복잡합니다. `datetime` 모듈의 `date`를 쓰면 날짜끼리 빼기만 하면 됩니다.
+```py
+from datetime import date, timedelta
+
+start = date(2026, 3, 2)
+print(start + timedelta(days=100))
+
+diff = date(2026, 12, 25) - start
+print(diff.days, "일")
+print(start.strftime("%Y년 %m월 %d일"))
+```
+#. `date(2026, 3, 2)`는 2026년 3월 2일을 나타내는 값을 만듭니다.
+#. `timedelta(days=100)`은 100일이라는 기간입니다. 날짜에 더하면 100일 뒤의 날짜가 됩니다.
+#. 날짜끼리 빼면 기간이 나오고, `.days`로 날수만 꺼냅니다.
+#. `strftime()`은 원하는 모양으로 날짜를 표시합니다. `%Y`는 연도, `%m`은 월, `%d`는 일입니다.
+## 모듈과 패키지 직접 만들기
+모듈은 특별한 것이 아닙니다. 함수를 적어 둔 `.py` 파일이 바로 **모듈**이고, 관련 있는 모듈을 모아 둔 폴더가 **패키지**입니다. 서류가 모듈이라면 패키지는 서류철입니다.
+도형의 넓이를 구하는 `shapes` 패키지를 만들어 보겠습니다.
+|파일|들어 있는 함수|
+|shapes/__init__.py|이 폴더가 패키지라는 표시|
+|shapes/circle.py|원의 넓이 area(radius)|
+|shapes/rectangle.py|사각형의 넓이 area(width, height)|
+|shapes/triangle.py|삼각형의 넓이 area(base, height)|
+코드가 길지만 앞부분은 파일을 만드는 준비 작업이고, 핵심은 `from shapes import ...` 아래입니다. 파일을 만드는 `open()`과 `write()`는 17장에서 자세히 배웁니다.
+```py
+import os
+
+# 1. 패키지 폴더와 인식표(__init__.py) 만들기
+os.makedirs("shapes", exist_ok=True)
+with open("shapes/__init__.py", "w", encoding="utf8") as f:
+    f.write("# 도형 설계 패키지 초기화 파일\n")
+
+# 2. 모듈 세 개 만들기
+with open("shapes/circle.py", "w", encoding="utf8") as f:
+    f.write("def area(radius):\n")
+    f.write("    return 3.14 * radius ** 2\n")
+
+with open("shapes/rectangle.py", "w", encoding="utf8") as f:
+    f.write("def area(width, height):\n")
+    f.write("    return width * height\n")
+
+with open("shapes/triangle.py", "w", encoding="utf8") as f:
+    f.write("def area(base, height):\n")
+    f.write("    return base * height / 2\n")
+
+# 3. 만든 패키지 사용하기
+from shapes import circle, rectangle, triangle
+
+print("=== 스마트 건축 설계 도구 실행 ===")
+
+r_radius = 5
+print(f"1. 원형 거실(반지름 {r_radius}m)의 넓이: {circle.area(r_radius)}m²")
+
+rect_w, rect_h = 10, 20
+print(f"2. 사각형 침실(가로 {rect_w}m, 세로 {rect_h}m)의 넓이: {rectangle.area(rect_w, rect_h)}m²")
+
+tri_b, tri_h = 10, 5
+print(f"3. 삼각형 지붕(밑변 {tri_b}m, 높이 {tri_h}m)의 넓이: {triangle.area(tri_b, tri_h)}m²")
+```
+#. `from shapes import circle, rectangle, triangle`은 shapes 폴더에서 모듈 세 개를 가져옵니다.
+#. `circle.area(5)`는 circle 모듈 안의 `area` 함수를 부릅니다. 3.14 × 5 × 5 = 78.5입니다.
+#. 함수 이름은 모두 `area`이지만 모듈이 다르므로 섞이지 않습니다. `circle.area`와 `rectangle.area`는 서로 다른 함수입니다.
+내 컴퓨터에서는 보통 편집기로 `circle.py` 같은 파일을 직접 만듭니다. 코랩과 이 사이트에서는 파일을 따로 만들기 번거로워 코드로 만들었습니다.
+## 설치해서 쓰는 라이브러리
+|구분|예|준비|
+|표준 라이브러리|math, random, datetime, csv|바로 import|
+|외부 라이브러리|pandas, matplotlib|설치한 뒤 import|
+외부 라이브러리는 내 컴퓨터의 터미널에서 `pip install pandas`처럼 입력해 한 번 설치한 뒤 사용합니다. 구글 코랩에는 자주 쓰는 라이브러리가 이미 설치되어 있습니다. 이 사이트에서는 표준 라이브러리만 사용할 수 있습니다.
+!! 연습 파일 이름을 `random.py`나 `math.py`로 저장하면 원래 모듈 대신 내 파일을 가져와 오류가 납니다. 또 `import math`를 한 뒤 `math = 90`처럼 같은 이름의 변수를 만들면 더 이상 `math.sqrt()`를 쓸 수 없습니다.
+?? `import random`을 한 뒤 1부터 10까지의 정수를 무작위로 얻는 코드는 무엇인가요?
+- randint(1, 10)
++ random.randint(1, 10)
+- random(1, 10)
+= `import random`으로 가져왔으면 앞에 `random.`을 붙여야 합니다.
+?? `math.ceil(4.1)`의 결과는 무엇인가요?
+- 4
++ 5
+- 4.0
+= `ceil`은 올림입니다. 내림은 `floor`입니다.
+?? `import pandas as pd`에서 `pd`는 무엇인가요?
++ pandas를 짧게 부르기 위한 별명
+- pandas 안에 있는 함수
+- 설치할 버전
+= `as` 뒤의 이름으로 모듈을 줄여 부를 수 있습니다.
+%% 빗변의 길이
+직각을 낀 두 변을 한 줄에 하나씩 정수로 입력받아 빗변의 길이를 출력하세요. `math` 모듈을 사용합니다.
+힌트: 두 변의 제곱을 더한 뒤 `math.sqrt()`로 제곱근을 구합니다.
+```start
+import math
+
+a = int(input("한 변: "))
+b = int(input("다른 변: "))
+
+```
+```sol
+import math
+
+a = int(input("한 변: "))
+b = int(input("다른 변: "))
+print(math.sqrt(a ** 2 + b ** 2))
+```
+```case
+{"in":["3","4"],"out":"5.0"}
+{"in":["5","12"],"out":"13.0"}
+```
+```must
+math => `math` 모듈을 사용해 주세요.
+```
+%% 디데이 계산
+연, 월, 일을 빈칸으로 구분해 입력받아 2026년 1월 1일부터 며칠이 지났는지 출력하세요. (`2026 1 11` → `10일`)
+힌트: `date` 두 개를 빼면 나오는 값의 `.days`를 사용합니다.
+```start
+from datetime import date
+
+y, m, d = map(int, input("연 월 일: ").split())
+
+```
+```sol
+from datetime import date
+
+y, m, d = map(int, input("연 월 일: ").split())
+diff = date(y, m, d) - date(2026, 1, 1)
+print(f"{diff.days}일")
+```
+```case
+{"in":["2026 1 11"],"out":"10일"}
+{"in":["2026 12 25"],"out":"358일"}
+```
+
+@@ exceptions|오류와 예외 처리|예외 처리|4
+> 오류는 누구나 만납니다. 경험이 많은 개발자도 매일 오류를 봅니다. 이 장에서는 오류 메시지를 읽는 법과, 오류가 나도 프로그램이 멈추지 않게 하는 방법을 배웁니다.
+## 오류 메시지 읽기
+코랩이나 내 컴퓨터에서 오류가 나면 긴 영어 메시지가 나와 당황하기 쉽습니다. 하지만 두 가지만 보면 됩니다.
+#. **마지막 줄**: 오류의 종류와 이유가 적혀 있습니다.
+#. **line 숫자**: 몇 번째 줄에서 문제가 생겼는지 알려 줍니다.
+아래 코드를 실행해 오류가 난 줄과 이유를 찾아보세요.
+```py error
+numbers = [10, 20, 30]
+print(numbers[0])
+print(numbers[3])
+print("이 줄은 실행되지 않습니다.")
+```
+첫 번째 `print()`는 잘 실행되었지만, 값이 3개뿐인 리스트에서 3번을 꺼내려 해 `IndexError`가 났습니다. 오류가 나면 프로그램은 그 자리에서 멈추므로 마지막 줄은 실행되지 않습니다.
+## 자주 만나는 오류
+|오류|주로 생기는 이유|예|
+|SyntaxError|콜론, 괄호, 따옴표를 빠뜨림|print("안녕)|
+|IndentationError|들여쓰기가 맞지 않음|if 다음 줄을 띄우지 않음|
+|NameError|없는 이름을 사용|pritn("안녕")|
+|TypeError|자료형이 맞지 않음|"나이" + 20|
+|ValueError|바꿀 수 없는 값|int("abc")|
+|IndexError|없는 번호로 꺼냄|[1, 2][5]|
+|KeyError|딕셔너리에 없는 키|{"a": 1}["b"]|
+|ZeroDivisionError|0으로 나눔|10 / 0|
+|FileNotFoundError|파일이 없음|open("없음.txt")|
+외울 필요는 없습니다. 오류를 만났을 때 이 표로 돌아와 이유를 찾아보세요.
+## try와 except: 오류에 대비하기
+내 코드가 완벽해도 사용자가 숫자 대신 글자를 입력하면 오류가 납니다. 이렇게 **미리 막을 수 없는 오류**에 대비하는 것이 예외 처리입니다. 자동차의 에어백처럼 사고가 났을 때만 작동합니다.
+```py
+try:
+    n = int(input("숫자: "))
+    print(100 / n)
+except ValueError:
+    print("숫자를 입력해 주세요.")
+except ZeroDivisionError:
+    print("0으로 나눌 수 없습니다.")
+
+print("프로그램을 계속 진행합니다.")
+```
+세 가지 경우를 모두 입력해 보세요.
+|입력|일어나는 일|
+|5|오류가 없으므로 20.0을 출력하고 except는 건너뜀|
+|오|int()에서 ValueError가 나서 첫 번째 except로 이동|
+|0|나누기에서 ZeroDivisionError가 나서 두 번째 except로 이동|
+어떤 경우든 마지막 줄까지 실행됩니다. `try`가 없었다면 오류가 난 순간 프로그램이 끝났을 것입니다.
+## else와 finally
+* `else`: 오류가 **없을 때만** 실행됩니다.
+* `finally`: 오류가 있든 없든 **항상** 실행됩니다.
+* `as e`: 오류 내용을 `e`에 담아 출력할 수 있습니다.
+```py
+try:
+    value = int("12a")
+except ValueError as e:
+    print("오류 내용:", e)
+else:
+    print("변환 성공:", value)
+finally:
+    print("정리 작업")
+```
+`"12a"`를 `"12"`로 바꾸면 `except` 대신 `else`가 실행됩니다. `finally`는 두 경우 모두 실행됩니다.
+## 활용: 올바른 값을 받을 때까지 묻기
+`while True`와 함께 쓰면 제대로 입력할 때까지 다시 물어볼 수 있습니다. 실제 프로그램에서 많이 쓰는 방법입니다.
+```py
+while True:
+    try:
+        age = int(input("나이: "))
+        break
+    except ValueError:
+        print("숫자로 다시 입력해 주세요.")
+
+print(f"{age}세로 등록했습니다.")
+```
+#. "스물"을 입력하면 `int()`에서 오류가 나 바로 `except`로 갑니다. `break`는 실행되지 않습니다.
+#. 안내 문구를 출력하고 `while`의 처음으로 돌아가 다시 묻습니다.
+#. "20"을 입력하면 오류 없이 `break`까지 실행되어 반복이 끝납니다.
+!! 오류 종류를 적지 않고 `except:`만 쓰면 오타 같은 실수까지 숨겨져 문제를 찾기 어려워집니다. 예상하는 오류의 이름을 적어 주세요. 또 `try` 안에는 오류가 날 수 있는 코드만 짧게 넣는 것이 좋습니다.
+?? `int("십")`을 실행하면 발생하는 오류는 무엇인가요?
+- TypeError
++ ValueError
+- NameError
+= 자료형(문자열)은 맞지만 정수로 바꿀 수 없는 값이기 때문입니다.
+?? 다음 코드의 실행 결과는 무엇인가요?
+```
+try:
+    print("A")
+    print(1 / 0)
+    print("B")
+except ZeroDivisionError:
+    print("C")
+```
+- A B C
++ A C (줄을 바꾸어 출력)
+- C
+= A를 출력한 뒤 오류가 나서 B를 건너뛰고 C로 이동합니다.
+?? 오류가 나도, 나지 않아도 항상 실행되는 부분은 무엇인가요?
+- else
+- except
++ finally
+= 파일을 닫는 등 꼭 해야 할 정리 작업에 사용합니다.
+%% 안전한 나눗셈
+두 정수를 한 줄에 하나씩 입력받아 나눈 결과를 출력하세요. 둘째 수가 0이면 `0으로 나눌 수 없습니다.`를 출력합니다. `try`를 사용하세요.
+힌트: `except ZeroDivisionError:`로 처리합니다.
+```start
+a = int(input("나눌 수: "))
+b = int(input("나누는 수: "))
+
+```
+```sol
+a = int(input("나눌 수: "))
+b = int(input("나누는 수: "))
+try:
+    print(a / b)
+except ZeroDivisionError:
+    print("0으로 나눌 수 없습니다.")
+```
+```case
+{"in":["10","4"],"out":"2.5"}
+{"in":["5","0"],"out":"0으로 나눌 수 없습니다."}
+```
+```must
+try => `try`를 사용해 주세요.
+```
+%% 숫자만 더하기
+리스트 `data`에는 숫자로 바꿀 수 없는 값이 섞여 있습니다. 바꿀 수 있는 값만 정수로 바꾸어 합계를 출력하세요.
+힌트: 반복문 안에서 `try`로 `int()`를 시도하고, 실패하면 `continue`나 `pass`로 넘어갑니다.
+```start
+data = ["10", "20", "없음", "30", "", "5"]
+total = 0
+
+print(total)
+```
+```sol
+data = ["10", "20", "없음", "30", "", "5"]
+total = 0
+for d in data:
+    try:
+        total += int(d)
+    except ValueError:
+        pass
+print(total)
+```
+```case
+{"out":"65"}
+```
+```must
+try => `try`를 사용해 주세요.
+```
+
+@@ files|파일 입출력|파일 입출력|4
+> 변수에 저장한 값은 프로그램이 끝나면 사라집니다. 게임을 껐다 켜도 기록이 남으려면 파일에 저장해야 합니다. 이 장에서는 파일에 쓰고, 다시 읽어 오는 방법을 배웁니다. 표 형식의 CSV 파일은 다음 장에서 다룹니다.
+## 파일 작업은 세 단계입니다
+공책에 메모하는 과정과 똑같습니다.
+[box] 1:열기: | 2:읽기 또는 쓰기: | 3:닫기:
+파일을 열 때는 `open(파일이름, 모드)`를 사용합니다. **모드**는 파일을 왜 여는지 알려 주는 글자입니다.
+|모드|뜻|파일이 있으면|파일이 없으면|
+|"r"|읽기(read)|내용을 읽음|오류|
+|"w"|새로 쓰기(write)|기존 내용을 지움|새로 만듦|
+|"a"|이어 쓰기(append)|끝에 추가|새로 만듦|
+## 파일에 쓰기: 열고, 쓰고, 닫기
+세 단계를 그대로 코드로 옮기면 다음과 같습니다.
+```py
+f = open('food.txt', 'w', encoding='utf8')
+f.write('떡볶이\n')
+f.write('피자\n')
+f.close()
+```
+#. `open()`이 파일을 열고, 연 파일을 `f`라는 이름으로 부릅니다.
+#. `f.write()`가 글자를 파일에 적습니다. 화면에는 아무것도 나오지 않습니다.
+#. `f.close()`로 파일을 닫습니다. 닫지 않으면 내용이 제대로 저장되지 않을 수 있습니다.
+이 사이트에서 만든 파일은 브라우저 안의 임시 공간에 저장되며, 내용이 실행 결과 아래에 표시됩니다.
+## with로 자동으로 닫기
+닫는 것을 잊기 쉬우므로 보통은 `with`를 사용합니다. 들여 쓴 부분이 끝나면 파일이 **자동으로 닫힙니다**. 앞으로는 이 방법을 권합니다.
+```py
+# 파일을 자동으로 닫아 주고 한글 깨짐을 방지하는 코드
+with open('food.txt', 'w', encoding='utf8') as f:
+    f.write('파스타\n')
+    f.write('치킨\n')
+```
+|구분|open()과 close()|with open()|
+|닫기|직접 close()를 적어야 함|자동으로 닫힘|
+|중간에 오류가 나면|닫히지 않을 수 있음|그래도 닫힘|
+|모양|들여쓰기 없음|콜론과 들여쓰기 필요|
+이번에는 새로 쓴 뒤 이어 쓰기로 한 줄을 추가해 봅시다.
+```py
+with open("memo.txt", "w", encoding="utf-8") as f:
+    f.write("첫 번째 메모\n")
+    f.write("두 번째 메모\n")
+
+with open("memo.txt", "a", encoding="utf-8") as f:
+    f.write("추가한 메모\n")
+
+print("저장했습니다.")
+```
+첫 줄이 길어 보이지만 부분으로 나누면 간단합니다.
+* `"memo.txt"`: 파일 이름입니다.
+* `"w"`: 새로 쓰겠다는 뜻입니다.
+* `encoding="utf-8"`: 한글이 깨지지 않게 하는 설정입니다. 한글을 다룰 때는 항상 적으세요.
+* `as f`: 연 파일을 `f`라는 이름으로 부르겠다는 뜻입니다.
+`write()`는 `print()`와 달리 줄을 자동으로 바꾸지 않으므로 `\n`을 직접 적습니다. `encoding`은 `"utf-8"`과 `"utf8"` 중 어느 쪽으로 적어도 같습니다.
+## 리스트를 파일에 쓰기
+`write()`에는 문자열만 넣을 수 있습니다. 숫자 리스트를 저장하려면 먼저 문자열로 바꾸어야 합니다. 점수를 쉼표로 이어 저장해 봅시다.
+```py
+score = [90, 75, 80, 85, 78]
+
+scoreList = []
+for s in score:
+    scoreList.append(str(s) + ',')
+print(scoreList)
+
+with open('score.txt', 'w', encoding='utf8') as f:
+    f.writelines(scoreList)
+```
+#. `for`가 점수를 하나씩 꺼내고, `str(s) + ','`가 숫자를 문자열로 바꾸어 뒤에 쉼표를 붙입니다.
+#. 만든 문자열을 `scoreList`에 차례로 추가합니다.
+#. `writelines()`는 리스트에 든 문자열을 모두 이어서 씁니다. 결과는 `90,75,80,85,78,`입니다.
+[tip] `writelines()`는 이름과 달리 줄을 바꾸어 주지 않습니다. 한 줄에 하나씩 쓰려면 `','` 대신 `'\n'`을 붙이세요. 마지막 쉼표가 거슬리면 6장에서 배운 `','.join()`을 사용하면 됩니다.
+## 파일 읽기
+이 예제에는 `poem.txt`가 준비되어 있습니다. 전체를 한꺼번에 읽는 방법과 한 줄씩 읽는 방법이 있습니다.
+```file poem.txt
+봄에는 꽃이 피고
+여름에는 비가 오고
+가을에는 바람이 분다
+```
+```py
+with open("poem.txt", "r", encoding="utf-8") as f:
+    text = f.read()        # 전체를 하나의 문자열로
+print(text)
+
+with open("poem.txt", "r", encoding="utf-8") as f:
+    for i, line in enumerate(f, start=1):
+        print(i, line.strip())
+```
+|방법|결과|알맞은 경우|
+|f.read()|전체를 문자열 하나로|짧은 파일 전체를 볼 때|
+|for line in f|한 줄씩 차례로|줄마다 처리할 때|
+|f.readlines()|줄들을 리스트로|몇 번째 줄을 골라 쓸 때|
+파일의 각 줄 끝에는 눈에 보이지 않는 줄바꿈 기호 `\n`이 있습니다. `strip()`으로 없애지 않으면 출력할 때 빈 줄이 하나씩 더 생깁니다.
+## readline()으로 한 줄씩 읽기
+`readline()`은 부를 때마다 다음 한 줄을 읽습니다. 책갈피를 옮겨 가며 책을 읽는 것과 같습니다. 더 읽을 줄이 없으면 빈 문자열 `''`을 돌려주므로, 그때 반복을 끝냅니다.
+```file students.txt
+1 kim 78
+2 lee 90
+3 park 88
+4 jeong 100
+5 choi 65
+6 jung 95
+```
+```py
+f = open('students.txt', 'r', encoding='utf8')
+while True:
+    s = f.readline()
+    if s == '':
+        break
+    print(s, end='')
+f.close()
+```
+#. `while True`로 계속 반복하면서 한 줄씩 읽어 `s`에 저장합니다.
+#. 파일 끝에 도착하면 `s`가 `''`이 되어 `break`로 끝냅니다.
+#. `s`의 끝에 이미 `\n`이 있으므로 `print(s, end='')`로 줄이 두 번 바뀌는 것을 막습니다.
+파일 중간의 빈 줄은 `''`이 아니라 `'\n'`으로 읽히므로 그곳에서 멈추지 않습니다. 같은 일을 `for line in f:`로 하면 더 짧습니다. 두 방법을 비교해 보세요.
+## 파일이 없을 때 대비하기
+파일 이름이 틀렸거나 다른 폴더에 있으면 `FileNotFoundError`가 납니다. 16장에서 배운 예외 처리와 함께 쓰면 안전합니다.
+```py
+try:
+    with open("없는파일.txt", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("파일을 찾을 수 없습니다.")
+```
+!! `"w"` 모드는 기존 내용을 **모두 지웁니다**. 내용을 남기고 추가하려면 `"a"`를 사용하세요. 한글이 깨지면 `encoding="utf-8"`을 적었는지 확인하세요. 코랩에서는 왼쪽 파일 메뉴에 파일을 먼저 올려야 읽을 수 있습니다.
+?? 기존 내용을 유지하면서 끝에 추가하는 모드는 무엇인가요?
+- "w"
++ "a"
+- "r"
+= `"w"`는 기존 내용을 지우고 새로 씁니다.
+?? `with open(...)`을 사용하는 가장 큰 이유는 무엇인가요?
+- 파일을 더 빨리 읽기 위해
++ 작업이 끝나면 파일이 자동으로 닫히므로
+- 파일이 없어도 오류가 나지 않으므로
+= `with` 구역을 벗어나면 오류가 나더라도 파일이 닫힙니다.
+?? 다음 코드로 저장한 파일은 몇 줄인가요?
+```
+with open("a.txt", "w") as f:
+    f.write("가")
+    f.write("나")
+```
++ 1줄
+- 2줄
+- 빈 파일
+= `write()`는 줄을 바꾸지 않으므로 `가나` 한 줄이 저장됩니다.
+%% 할 일 저장하기
+리스트 `todos`의 내용을 `todo.txt`에 한 줄에 하나씩 저장하세요. 채점할 때 파일 내용을 확인합니다.
+힌트: 반복문 안에서 `f.write(todo + "\n")`을 실행합니다.
+```start
+todos = ["과제 제출", "운동", "장보기"]
+
+```
+```sol
+todos = ["과제 제출", "운동", "장보기"]
+with open("todo.txt", "w", encoding="utf-8") as f:
+    for todo in todos:
+        f.write(todo + "\n")
+```
+```case
+{"after":"print('---')\nprint(open('todo.txt', encoding='utf-8').read())","out":"과제 제출\n운동\n장보기","tail":1}
+```
+%% 가격 합계 구하기
+`price.txt`에는 가격이 한 줄에 하나씩 적혀 있습니다. 파일을 읽어 합계를 `합계: 9500원`처럼 출력하세요.
+힌트: `for line in f:`로 한 줄씩 읽고, `int(line)`으로 바꾸어 더합니다. `int()`는 줄 끝의 줄바꿈을 알아서 무시합니다.
+```file price.txt
+4500
+3000
+2000
+```
+```start
+total = 0
+with open("price.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+```
+```sol
+total = 0
+with open("price.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        total += int(line)
+print(f"합계: {total}원")
+```
+```case
+{"out":"합계: 9500원"}
+{"files":{"price.txt":"100\n200\n"},"out":"합계: 300원"}
+```
+
+@@ csv|CSV 파일|CSV 파일|4
+> CSV는 표를 저장하는 가장 간단한 파일입니다. 엑셀 표, 설문 결과, 공공데이터를 파이썬으로 다룰 때 가장 먼저 만나는 형식입니다. 이 장에서는 CSV를 읽고, 계산하고, 새로 만드는 방법을 배웁니다.
+## CSV란 무엇인가요?
+CSV는 Comma-Separated Values의 줄임말로, **쉼표로 구분한 값**이라는 뜻입니다. 표의 한 줄이 파일의 한 줄이 되고, 칸과 칸 사이에는 쉼표가 들어갑니다.
+|엑셀에서 볼 때|메모장에서 볼 때|
+|칸으로 나뉜 표|민지,90,85처럼 쉼표로 이어진 글자|
+글자로만 되어 있어 엑셀, 메모장, 파이썬 등 어디에서나 열 수 있습니다. 파일 이름이 `.txt`로 끝나도 내용이 쉼표로 구분되어 있으면 CSV로 읽을 수 있습니다.
+## split()으로 직접 나누어 보기
+CSV는 결국 글자이므로, 지금까지 배운 것만으로도 읽을 수 있습니다. 한 줄을 읽어 쉼표에서 나누어 봅시다.
+```file score.csv
+이름,국어,영어
+민지,90,85
+서준,75,80
+하은,100,95
+```
+```py
+with open("score.csv", "r", encoding="utf-8") as f:
+    for line in f:
+        row = line.strip().split(",")
+        print(row)
+```
+`strip()`으로 줄 끝의 `\n`을 없애고, `split(",")`으로 쉼표에서 나누면 한 줄이 리스트가 됩니다. 원리는 이렇게 간단합니다. 다만 `"부산, 서울"`처럼 값 안에 쉼표가 있으면 잘못 나누어집니다. 그래서 실제로는 이런 경우까지 처리해 주는 `csv` 모듈을 사용합니다.
+## csv.reader()로 읽기
+이번에는 학생 정보가 담긴 파일을 사용합니다.
+```file 학생정보.txt
+학번,소속,이름
+2024001,컴퓨터공학과,홍길동
+2024002,경영학과,김철수
+2024003,전자공학과,이영희
+2024004,국어국문학과,박민수
+```
+`csv.reader()`는 한 줄을 쉼표에서 나누어 **리스트**로 만들어 줍니다.
+```py
+import csv
+
+with open('학생정보.txt', 'r', encoding='utf8') as f:
+    rdr = csv.reader(f)
+    for line in rdr:
+        print(line)
+```
+결과의 각 줄이 `['2024001', '컴퓨터공학과', '홍길동']`처럼 대괄호로 묶인 리스트입니다. 그래서 번호로 원하는 칸만 꺼낼 수 있습니다. 이름은 2번 칸입니다.
+```py same
+import csv
+
+with open('학생정보.txt', 'r', encoding='utf8') as f:
+    rdr = csv.reader(f)
+    for line in rdr:
+        print(line[2])
+```
+첫 줄의 제목인 `이름`까지 함께 출력됩니다.
+## 제목 줄 건너뛰기
+CSV의 첫 줄은 보통 데이터가 아니라 칸의 제목입니다. `next(rdr)`는 한 줄을 읽고 넘어가라는 뜻이므로, 반복문 앞에 한 번 적으면 제목을 뺄 수 있습니다.
+```py same
+import csv
+
+with open('학생정보.txt', 'r', encoding='utf8') as f:
+    rdr = csv.reader(f)
+    header = next(rdr)
+    print("제목:", header)
+
+    count = 0
+    for line in rdr:
+        print(line[0], line[2])
+        count += 1
+
+print(f"학생 수: {count}명")
+```
+#. `next(rdr)`가 제목 줄을 읽어 `header`에 저장합니다. 이제 다음에 읽을 줄은 홍길동입니다.
+#. `for`는 남은 줄부터 읽으므로 학생 정보만 출력됩니다.
+#. 한 명씩 읽을 때마다 `count`에 1을 더해 학생 수를 셉니다. 제목은 세지 않습니다.
+## CSV를 이름으로 읽기
+칸이 많아지면 몇 번째인지 세기 어렵습니다. 이럴 때는 제목으로 꺼내는 방법이 편리합니다. 이번에는 앞에서 본 점수 파일을 사용합니다.
+```file score.csv
+이름,국어,영어
+민지,90,85
+서준,75,80
+하은,100,95
+```
+`csv` 모듈의 `DictReader`를 쓰면 첫 줄을 키로 삼아 한 줄을 딕셔너리로 만들어 줍니다.
+```py
+import csv
+
+with open("score.csv", "r", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        total = int(row["국어"]) + int(row["영어"])
+        print(row["이름"], total)
+```
+#. 첫 번째 반복에서 `row`는 `{"이름": "민지", "국어": "90", "영어": "85"}`입니다.
+#. `row["국어"]`는 숫자가 아니라 문자열 "90"입니다. `input()`처럼 파일에서 읽은 값도 문자열이므로 `int()`로 바꿉니다.
+#. 두 점수를 더해 `민지 175`를 출력하고, 다음 줄로 넘어갑니다.
+|구분|csv.reader()|csv.DictReader()|
+|한 줄의 모양|리스트|딕셔너리|
+|꺼내는 방법|line[2]|row["이름"]|
+|제목 줄|직접 건너뛰어야 함|자동으로 키가 됨|
+|알맞은 경우|칸이 적거나 제목이 없을 때|칸이 많거나 순서가 바뀔 수 있을 때|
+## CSV 파일 만들기
+`csv.writer()`를 쓰면 쉼표를 직접 붙이지 않아도 됩니다. 리스트 하나가 표의 한 줄이 됩니다.
+```py
+import csv
+
+# 저장할 학생 정보
+students = [
+    [2024001, '컴퓨터공학과', '홍길동'],
+    [2024002, '경영학과', '김철수'],
+    [2024003, '전자공학과', '이영희']
+]
+
+with open('students01.csv', 'w', encoding='utf8', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(['학번', '학과', '이름'])  # 제목 줄
+
+    for s in students:
+        writer.writerow(s)
+```
+#. `students`는 리스트 안에 리스트가 들어 있는 모양입니다. 안쪽 리스트 하나가 학생 한 명입니다.
+#. `newline=''`은 줄 사이에 빈 줄이 끼지 않게 하는 설정입니다. CSV를 쓸 때는 항상 적으세요.
+#. `writerow()`로 제목 줄을 먼저 쓰고, 반복문으로 학생을 한 명씩 씁니다.
+여러 줄을 한꺼번에 쓰는 `writerows()`를 사용하면 반복문이 필요 없습니다. 끝에 **s**가 붙은 것이 다릅니다.
+```py
+import csv
+
+students = [
+    [2024001, '컴퓨터공학과', '홍길동'],
+    [2024002, '경영학과', '김철수'],
+    [2024003, '전자공학과', '이영희']
+]
+
+with open('students02.csv', 'w', encoding='utf8', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(['학번', '학과', '이름'])
+    writer.writerows(students)  # 여러 줄을 한 번에
+```
+|메서드|넣는 값|쓰는 줄 수|
+|writerow()|리스트 하나|한 줄|
+|writerows()|리스트를 담은 리스트|여러 줄|
+[tip] 만든 CSV를 엑셀에서 열었을 때 한글이 깨지면 `encoding='utf-8-sig'`로 바꾸어 저장하세요.
+## 활용: 읽어서 계산하고 저장하기
+CSV를 다루는 프로그램은 대부분 **읽기 → 계산하기 → 저장하기** 순서로 이루어집니다. 점수 파일을 읽어 평균을 구하고, 결과를 새 파일로 저장해 봅시다.
+```file score.csv
+이름,국어,영어
+민지,90,85
+서준,75,80
+하은,100,95
+```
+```py
+import csv
+
+# 1. 읽어서 계산하기
+result = []
+with open("score.csv", "r", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        avg = (int(row["국어"]) + int(row["영어"])) / 2
+        result.append([row["이름"], avg])
+print(result)
+
+# 2. 새 파일로 저장하기
+with open("average.csv", "w", encoding="utf-8", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["이름", "평균"])
+    writer.writerows(result)
+print("저장했습니다.")
+```
+#. 빈 리스트 `result`를 준비합니다. 계산한 결과를 여기에 모읍니다.
+#. 한 명씩 읽어 평균을 구하고, `["민지", 87.5]`처럼 이름과 평균을 묶어 추가합니다.
+#. 읽기가 끝나면 새 파일을 열어 제목 줄과 결과를 씁니다.
+원본인 `score.csv`는 그대로 두고 `average.csv`를 새로 만든 점이 중요합니다. 원본을 `"w"`로 열면 데이터가 사라집니다.
+!! CSV에서 읽은 값은 숫자처럼 보여도 **문자열**입니다. 계산 전에 `int()`나 `float()`로 바꾸세요. 제목 줄을 건너뛰지 않으면 `int("국어")`에서 `ValueError`가 납니다. 한글이 깨지면 `encoding`을 확인하세요. 엑셀에서 저장한 CSV나 공공데이터는 `encoding="cp949"`인 경우가 많습니다.
+?? CSV 파일에서 읽은 점수 `90`의 자료형은 무엇인가요?
+- 정수(int)
++ 문자열(str)
+- 실수(float)
+= 파일에서 읽은 값은 모두 문자열입니다. 계산하려면 `int()`로 바꾸어야 합니다.
+?? 한 줄을 `row["이름"]`처럼 제목으로 꺼내려면 무엇을 사용해야 하나요?
+- csv.reader(f)
++ csv.DictReader(f)
+- csv.writer(f)
+= `DictReader`는 첫 줄의 제목을 키로 하는 딕셔너리를 만들어 줍니다.
+?? 학생 3명의 정보가 담긴 리스트의 리스트를 한 번에 저장하는 코드는 무엇인가요?
+- writer.writerow(students)
++ writer.writerows(students)
+- writer.write(students)
+= 여러 줄을 한꺼번에 쓸 때는 끝에 s가 붙은 `writerows()`를 사용합니다.
+%% CSV 파일의 평균
+`score.csv`를 읽어 점수의 평균을 소수점 첫째 자리까지 출력하세요. 첫 줄은 제목입니다.
+힌트: 제목 줄을 건너뛰려면 `next(f)`를 쓰거나 `csv.DictReader`를 사용하세요.
+```file score.csv
+이름,점수
+민지,90
+서준,75
+하은,88
+도윤,60
+```
+```start
+with open("score.csv", "r", encoding="utf-8") as f:
+    print(f.read())
+```
+```sol
+import csv
+
+scores = []
+with open("score.csv", "r", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        scores.append(int(row["점수"]))
+print(f"{sum(scores) / len(scores):.1f}")
+```
+```case
+{"out":"78.2"}
+{"files":{"score.csv":"이름,점수\n가,10\n나,20\n"},"out":"15.0"}
+```
+%% 합격자 명단 저장하기
+`exam.csv`를 읽어 점수가 80점 이상인 학생만 `pass.csv`에 저장하세요. 첫 줄에는 제목 `이름,점수`를 씁니다. 채점할 때 파일 내용을 확인합니다.
+힌트: 조건에 맞는 줄을 `[row["이름"], row["점수"]]` 모양으로 리스트에 모은 뒤 `writerows()`로 한 번에 씁니다.
+```file exam.csv
+이름,점수
+민지,90
+서준,75
+하은,80
+도윤,60
+```
+```start
+import csv
+
+result = []
+with open("exam.csv", "r", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        print(row)
+```
+```sol
+import csv
+
+result = []
+with open("exam.csv", "r", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        if int(row["점수"]) >= 80:
+            result.append([row["이름"], row["점수"]])
+
+with open("pass.csv", "w", encoding="utf-8", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["이름", "점수"])
+    writer.writerows(result)
+```
+```case
+{"after":"print('---')\nprint(open('pass.csv', encoding='utf-8').read())","out":"이름,점수\n민지,90\n하은,80","tail":1}
+{"files":{"exam.csv":"이름,점수\n가,100\n나,9\n"},"after":"print('---')\nprint(open('pass.csv', encoding='utf-8').read())","out":"이름,점수\n가,100","tail":1}
+```
+
+@@ project|종합 실습|종합 실습|4
+> 지금까지 배운 내용을 모아 작은 프로그램을 완성합니다. 새로운 문법은 거의 없습니다. 이미 아는 것을 어떻게 이어 붙이는지에 집중해 보세요.
+## 어디서부터 시작해야 할까요?
+빈 화면을 보면 막막한 것이 당연합니다. 코드를 바로 쓰지 말고, 먼저 한국어로 할 일을 적어 보세요.
+[box] 1:입력 정하기: | 2:처리 나누기: | 3:출력 확인: | 4:예외 처리:
+#. **입력**: 사용자에게 무엇을 받을지, 어떤 파일을 읽을지 정합니다.
+#. **처리**: 해야 할 일을 작은 단계로 나눕니다. 한 단계가 코드 몇 줄이 될 만큼 작게 나눕니다.
+#. **출력**: 결과를 어떤 모양으로 보여 줄지 정합니다.
+#. **예외**: 잘못된 값이 들어오면 어떻게 할지 생각합니다.
+그다음 한 단계씩 코드로 옮기고, 그때마다 실행해 확인합니다.
+## 필요한 문법 고르기
+|하고 싶은 일|사용할 문법|배운 곳|
+|조건에 따라 다르게 하기|if, elif, else|7장|
+|여러 번 반복하기|for, while|8장|
+|여러 값을 순서대로 담기|리스트|9장|
+|이름으로 값 찾기|딕셔너리|11장|
+|같은 계산을 여러 번 쓰기|def|14장|
+|잘못된 입력에 대비하기|try, except|16장|
+|파일에 저장하고 읽기|open, with|17장|
+|표 데이터 읽고 쓰기|csv|18장|
+## 따라 하기: 숫자 맞히기 게임
+컴퓨터가 1~20 중 하나를 고르고, 사용자가 맞힐 때까지 힌트를 줍니다. 먼저 할 일을 한국어로 적어 봅시다.
+#. 컴퓨터가 정답을 무작위로 고른다. → `random.randint()`
+#. 사용자에게 숫자를 묻는다. 숫자가 아니면 다시 묻는다. → `input()`, `try`
+#. 정답보다 작으면 "더 큰 수", 크면 "더 작은 수"라고 알려 준다. → `if`, `elif`
+#. 맞히면 횟수를 알려 주고 끝낸다. 아니면 2번으로 돌아간다. → `while True`, `break`
+```py
+import random
+
+def ask_number():
+    while True:
+        try:
+            return int(input("1~20 사이의 수: "))
+        except ValueError:
+            print("숫자를 입력해 주세요.")
+
+answer = random.randint(1, 20)
+count = 0
+
+while True:
+    guess = ask_number()
+    count += 1
+    if guess < answer:
+        print("더 큰 수입니다.")
+    elif guess > answer:
+        print("더 작은 수입니다.")
+    else:
+        print(f"정답입니다! {count}번 만에 맞혔습니다.")
+        break
+```
+숫자를 묻는 부분을 `ask_number()` 함수로 따로 만들었습니다. 덕분에 아래쪽의 게임 진행 부분이 짧고 읽기 쉬워졌습니다. 함수 안의 `return`은 올바른 숫자를 받는 순간 반복과 함수를 함께 끝냅니다.
+[tip] 완성했다면 조금씩 바꾸어 보세요. 범위를 1~100으로 늘리거나, 7번 안에 맞히지 못하면 끝나게 만들어 보면 좋은 연습이 됩니다.
+## 따라 하기: 단어 빈도 분석
+글에서 어떤 단어가 많이 나왔는지 세는 프로그램입니다. 데이터 분석의 기초가 되는 작업입니다.
+```file text.txt
+python is easy python is fun
+data is everywhere and python helps
+```
+```py
+with open("text.txt", encoding="utf-8") as f:
+    words = f.read().split()
+
+freq = {}
+for w in words:
+    freq[w] = freq.get(w, 0) + 1
+
+ranking = sorted(freq.items(), key=lambda x: x[1], reverse=True)
+for word, n in ranking[:3]:
+    print(f"{word:8}{'■' * n} {n}")
+```
+#. 파일을 읽어 `split()`으로 단어를 나눕니다. 기준을 적지 않으면 빈칸과 줄바꿈에서 나눕니다.
+#. 11장에서 배운 개수 세기 방법으로 단어별 횟수를 딕셔너리에 담습니다.
+#. `sorted()`로 횟수가 많은 순서로 정렬합니다. `reverse=True`는 큰 순서라는 뜻입니다.
+#. `ranking[:3]`으로 상위 3개만 꺼내고, 횟수만큼 `■`를 반복해 막대그래프처럼 보여 줍니다.
+`key=lambda x: x[1]`은 정렬 기준을 정하는 부분입니다. `x`는 `("python", 3)` 같은 짝이고 `x[1]`은 횟수입니다. `lambda`는 이름 없이 한 줄로 만드는 짧은 함수입니다. `{word:8}`은 8칸을 확보해 줄을 맞추라는 뜻입니다.
+## 막힐 때는 이렇게 해 보세요
+* 중간 값을 `print()`로 출력해 내 생각과 같은지 확인합니다.
+* 오류 메시지의 마지막 줄과 줄 번호를 읽습니다.
+* 문제가 되는 부분만 자유 연습장에 옮겨 작게 실험합니다.
+* 입력 값을 아주 간단한 것으로 바꾸어 봅니다. 100명 대신 2명으로 시작합니다.
+!! 처음부터 전체를 쓰고 한 번에 실행하면 어디가 틀렸는지 찾기 어렵습니다. 몇 줄을 쓸 때마다 실행하세요. 한 번에 완성되지 않아도 괜찮습니다. 고치고 다시 실행하는 과정이 바로 프로그래밍입니다.
+?? 학생 이름으로 점수를 찾아야 할 때 가장 알맞은 자료형은 무엇인가요?
+- 리스트
++ 딕셔너리
+- 세트
+= 이름(키)으로 점수(값)를 바로 찾을 수 있습니다.
+?? 사용자가 `q`를 입력할 때까지 계속 묻는 프로그램에 알맞은 구조는 무엇인가요?
+- for i in range(10)
++ while True와 break
+- if와 else
+= 횟수가 정해지지 않았으므로 `while`로 반복하고 `break`로 끝냅니다.
+?? 같은 계산이 프로그램 여러 곳에 나올 때 가장 좋은 방법은 무엇인가요?
+- 코드를 복사해 붙여 넣는다
++ 함수로 만들어 호출한다
+- 전역 변수를 늘린다
+= 함수로 묶으면 한 곳만 고치면 됩니다.
+%% 성적 처리 프로그램
+학생별 점수가 든 `data`를 이용해 각 학생의 평균을 구하고, 평균 80점 이상이면 `합격`, 아니면 `불합격`을 출력하세요. 출력 형식은 `민지 85.0 합격`이며 평균은 소수점 첫째 자리까지 표시합니다.
+힌트: 평균을 구하는 함수를 먼저 만들고, `data.items()`로 반복하세요.
+```start
+data = {
+    "민지": [90, 80, 85],
+    "서준": [70, 65, 88],
+    "하은": [100, 95, 92],
+}
+
+def average(numbers):
+
+
+```
+```sol
+data = {
+    "민지": [90, 80, 85],
+    "서준": [70, 65, 88],
+    "하은": [100, 95, 92],
+}
+
+def average(numbers):
+    return sum(numbers) / len(numbers)
+
+for name, scores in data.items():
+    avg = average(scores)
+    result = "합격" if avg >= 80 else "불합격"
+    print(f"{name} {avg:.1f} {result}")
+```
+```case
+{"out":"민지 85.0 합격\n서준 74.3 불합격\n하은 95.7 합격"}
+```
+```must
+def => 함수를 만들어 사용해 주세요.
+```
+%% 가계부 분석
+`money.csv`를 읽어 분류별 지출 합계를 파일에 처음 나온 순서대로 `식비: 23,000원`처럼 출력하고, 마지막 줄에 `합계: 38,000원`을 출력하세요.
+힌트: 딕셔너리에 `d[분류] = d.get(분류, 0) + 금액`으로 더해 갑니다. 쉼표는 `{값:,}`입니다.
+```file money.csv
+분류,금액
+식비,8000
+교통,5000
+식비,15000
+문화,10000
+```
+```start
+import csv
+
+```
+```sol
+import csv
+
+total = {}
+with open("money.csv", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        kind = row["분류"]
+        total[kind] = total.get(kind, 0) + int(row["금액"])
+
+for kind, money in total.items():
+    print(f"{kind}: {money:,}원")
+print(f"합계: {sum(total.values()):,}원")
+```
+```case
+{"out":"식비: 23,000원\n교통: 5,000원\n문화: 10,000원\n합계: 38,000원"}
+{"files":{"money.csv":"분류,금액\n교통,1500\n교통,1500\n"},"out":"교통: 3,000원\n합계: 3,000원"}
+```
+
+</script>
+
+<script type="text/plain" id="harness">
+import importlib, sys, io, json, os, random, traceback, shutil, builtins, linecache
+class _Need(BaseException): pass
+class _Much(BaseException): pass
+class _Out(io.TextIOBase):
+    def __init__(s): s.b, s.n = [], 0
+    def writable(s): return True
+    def put(s, k, t):
+        if s.b and s.b[-1][0] == k: s.b[-1][1].append(t)
+        else: s.b.append([k, [t]])
+    def write(s, t):
+        s.put("o", t); s.n += len(t)
+        if s.n > 20000: raise _Much()
+        return len(t)
+    def dump(s): return [[k, "".join(v)] for k, v in s.b]
+def _run(spec):
+    q = json.loads(spec)
+    sys.path[:] = ["/work"] + [p for p in sys.path if p != "/work"]; sys.dont_write_bytecode = True
+    for m in [k for k, v in sys.modules.items() if (getattr(v, "__file__", None) or "").startswith("/work")]: del sys.modules[m]
+    os.chdir("/"); shutil.rmtree("/work", ignore_errors=True); os.makedirs("/work", exist_ok=True); os.chdir("/work"); importlib.invalidate_caches()
+    files = q.get("files") or {}
+    for n, t in files.items():
+        with open(n, "w", encoding="utf-8") as f: f.write(t)
+    random.seed(q.get("seed"))
+    out, st = _Out(), {"need": None}
+    given = iter(q.get("inputs") or [])
+    def _input(prompt=""):
+        v = next(given, None)
+        if v is None:
+            if st["need"] is None:
+                if not q.get("grade"): out.put("o", str(prompt))
+                st["need"] = out.dump()
+            raise _Need()
+        if not q.get("grade"):
+            out.put("o", str(prompt)); out.put("u", v + "\n")
+        return v
+    old = sys.stdout, sys.stderr, builtins.input
+    sys.stdout = sys.stderr = out; builtins.input = _input
+    r = {"status": "ok"}
+    try:
+        exec(compile(q["code"], "<code>", "exec"), {"__name__": "__main__", "__builtins__": builtins})
+    except _Need: pass
+    except _Much: r["status"] = "much"
+    except SystemExit: pass
+    except BaseException as e:
+        line = None
+        if isinstance(e, SyntaxError): line, msg = e.lineno, e.msg
+        else:
+            msg = str(e)
+            for f in traceback.extract_tb(e.__traceback__):
+                if f.filename == "<code>": line = f.lineno
+        r.update(status="error", type=type(e).__name__, msg=msg, line=line)
+    finally:
+        sys.stdout, sys.stderr, builtins.input = old
+    r["out"] = out.dump()
+    if st["need"] is not None: r["status"], r["out"] = "input", st["need"]
+    made = []
+    for n in sorted(os.path.relpath(os.path.join(d, x), "/work") for d, _, fs in os.walk("/work") for x in fs):
+            t = open(n, encoding="utf-8", errors="replace").read()
+            if files.get(n) != t: made.append([n, t[:3000]])
+    r["made"] = made
+    return json.dumps(r, ensure_ascii=False)
+</script>
+
+<script>
+{
+/* 실행 환경(Pyodide): 옆에 py/ 폴더가 있으면 그것을, 없으면 CDN을 사용합니다 */
+const CDN='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/',OWN=new URL('py/',document.baseURI).href;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const md=s=>esc(s).replace(/`([^`]+)`/g,(_,c)=>'<code>'+c.replace(/\*/g,'&#42;')+'</code>').replace(/\*\*([^*`]+)\*\*/g,'<strong>$1</strong>');
+const PLAY='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>';
+const STAGE=['','시작하기','흐름 만들기','자료 묶기','프로그램 완성'];
+
+/* 저장: 이 브라우저에만 남습니다 */
+const KEY='py-study-v1';
+let store={ex:{},quiz:{},draft:{},last:''};
+try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const hash=t=>{let h=5381;for(const c of t)for(let i=0;i<c.length;i++)h=(Math.imul(h,33)+c.charCodeAt(i))>>>0;return h.toString(36)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+
+/* 예전 번호로 저장된 예제 코드를 새 이름으로 옮깁니다 */
+const MOVED={"intro-e1":"intro-s1sn5bjk","variables-e0":"variables-s1qpdj1d","variables-e1":"variables-s1rbsvih","variables-e2":"variables-sc5o0mi","types-e0":"types-s115f01f","types-e1":"types-s454yc0","io-e4":"io-sj90ffl","operators-e2":"operators-s1o6k9so","if-e3":"if-sczj6og","loops-e0":"loops-spa9k0n","loops-e1":"loops-s19wbuuj","loops-e6":"loops-s1gwc7pw","tuple-e0":"tuple-s1b53v8m","tuple-e3":"tuple-s1gt66e9","tuple-e4":"tuple-s1hqdrcj","dict-e1":"dict-svxv8es","dict-e3":"dict-sypudrd","set-e0":"set-s2ojig","set-e2":"set-sfevk81","functions-e3":"functions-s12k9yi9","def-e0":"def-s3n02df","def-e1":"def-sd9wi9k","def-e2":"def-s198zilh","modules-e1":"modules-svb7pv0","modules-e2":"modules-s76nrpf","exceptions-e0":"exceptions-s1mzz1xt","exceptions-e1":"exceptions-s1bocfnq","exceptions-e2":"exceptions-sn5fyk3","exceptions-e3":"exceptions-s1iv8zbe","files-e0":"files-s35yu4w","files-e1":"files-smds4n8","files-e3":"files-s1b9n2az","project-e0":"project-s3o4ezy","project-e1":"project-stpispe"};
+for(const k in store.draft)if(/-e\d+$/.test(k)){if(MOVED[k])store.draft[MOVED[k]]=store.draft[k];delete store.draft[k]}
+
+/* 학습 내용 읽기 */
+const CH=[];
+{
+  let ch,sec,q,ex,files={};
+  const L=$('#content').textContent.split('\n');
+  for(let i=0;i<L.length;i++){
+    const l=L[i],t=l.trim();
+    if(l.startsWith('```')){
+      const [kind,...arg]=l.slice(3).trim().split(' ');const b=[];
+      while(!L[++i].startsWith('```'))b.push(L[i]);
+      const body=b.join('\n');
+      if(kind==='file'){if(ex)ex.files[arg[0]]=body+'\n';else files[arg[0]]=body+'\n'}
+      else if(kind==='py'){if(arg[0]==='same')files={...ch.prev};ch.prev=files;sec.items.push({py:body,files,same:arg[0]==='same',n:ch.n++});files={}}
+      else if(kind==='start')ex.start=body;
+      else if(kind==='sol')ex.sol=body;
+      else if(kind==='case')ex.cases=b.filter(x=>x.trim()).map(x=>JSON.parse(x));
+      else if(kind==='must')ex.must=b.filter(x=>x.trim()).map(x=>x.split(' => '));
+      else if(q)q.code=body;
+      continue;
+    }
+    if(!t)continue;
+    if(l.startsWith('@@ ')){const [id,title,short,stage]=l.slice(3).split('|');ch={id,title,short,stage:+stage,secs:[],quiz:[],ex:[],n:0};CH.push(ch);sec=q=ex=null}
+    else if(!q&&!ex&&l.startsWith('> '))ch.lead=l.slice(2);
+    else if(l.startsWith('## ')){sec={h:l.slice(3),items:[]};ch.secs.push(sec)}
+    else if(l.startsWith('!! '))ch.warn=l.slice(3);
+    else if(l.startsWith('?? ')){q={q:l.slice(3),o:[]};ch.quiz.push(q)}
+    else if(l.startsWith('%% ')){q=null;ex={t:l.slice(3),d:'',files:{},cases:[],must:[]};ch.ex.push(ex)}
+    else if(q){if(l[0]==='-'||l[0]==='+'){if(l[0]==='+')q.a=q.o.length;q.o.push(l.slice(2))}else if(l[0]==='=')q.why=l.slice(2)}
+    else if(ex){if(l.startsWith('힌트: '))ex.hint=l.slice(4);else ex.d+=l+' '}
+    else if(l.startsWith('[box] '))sec.items.push({box:l.slice(6).split(' | ').map(x=>x.split(':'))});
+    else if(l[0]==='|'){const row=l.slice(1,-1).split(/\|(?! B\|)/);const p=sec.items.at(-1);if(p?.table)p.table.push(row);else sec.items.push({table:[row]})}
+    else if(l.startsWith('[tip] '))sec.items.push({tip:l.slice(6)});
+    else if(l.startsWith('#. ')||l.startsWith('* ')){const k=l[0]==='#'?'ol':'ul',p=sec.items.at(-1),t=l.slice(k==='ol'?3:2);if(p?.[k])p[k].push(t);else sec.items.push({[k]:[t]})}
+    else sec.items.push({p:l});
+  }
+}
+/* 파일 입출력 장을 둘로 나누면서 옮겨진 기록 */
+if(!store.v){const mv=(o,a,b)=>{if(o[a]!=null){o[b]=o[a];delete o[a]}};mv(store.ex,'files1','csv0');mv(store.draft,'files-x1','csv-x0');CH.find(c=>c.id==='csv').secs.forEach(s=>s.items.forEach(it=>it.py!=null&&mv(store.draft,'files-s'+hash(it.py),'csv-s'+hash(it.py))));store.v=2;save()}
+const isDone=c=>c.ex.every((_,i)=>store.ex[c.id+i])&&c.quiz.every((_,i)=>store.quiz[c.id+i]);
+
+/* 파이썬 실행기: 별도 작업자에서 돌려 화면이 멈추지 않습니다 */
+let W=null,ready=null,job=null;
+const TIMEOUT=10000;
+function boot(){
+  if(ready)return ready;
+  const src=`let run,got=0,last=0;const F=self.fetch.bind(self);
+self.fetch=async(...a)=>{const r=await F(...a);if(!r.ok||!r.body)return r;const rd=r.body.getReader();return new Response(new ReadableStream({async pull(c){const {done,value}=await rd.read();if(done)return c.close();got+=value.length;if(got-last>3e5){last=got;postMessage({t:'load',n:got})}c.enqueue(value)}}),{status:r.status,headers:r.headers})};
+/* stdlib.json([경로, 소스] 목록)을 파이썬이 읽는 형식으로 묶습니다 */
+const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n});
+const crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^(c>>>8);return ~c>>>0};
+const pack=list=>{const E=new TextEncoder(),out=[],dir=[];let at=0,dl=0;
+for(const [n,t] of list){const N=E.encode(n),D=E.encode(t),h=new DataView(new ArrayBuffer(26));
+h.setUint16(0,20,true);h.setUint16(2,2048,true);h.setUint16(8,33,true);h.setUint32(10,crc(D),true);h.setUint32(14,D.length,true);h.setUint32(18,D.length,true);h.setUint16(22,N.length,true);
+out.push(new Uint8Array([80,75,3,4]),h.buffer,N,D);
+const c=new DataView(new ArrayBuffer(16));c.setUint32(12,at,true);
+dir.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,c.buffer.slice(2),N);dl+=46+N.length;at+=30+N.length+D.length}
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,dl,true);e.setUint32(16,at,true);
+return URL.createObjectURL(new Blob([...out,...dir,e.buffer]))};
+(async()=>{let P='${CDN}';try{if((await F('${OWN}pyodide-lock.json')).ok)P='${OWN}'}catch(e){}importScripts(P+'pyodide.js');const o={indexURL:P};if(P==='${OWN}')o.stdLibURL=pack(await(await self.fetch(P+'stdlib.json')).json());return loadPyodide(o)})().then(p=>{p.runPython(${JSON.stringify($('#harness').textContent)});run=p.globals.get('_run');postMessage({t:'ready'})}).catch(e=>postMessage({t:'fail',m:String(e)}));
+onmessage=e=>{let r;try{r=JSON.parse(run(e.data))}catch(x){r={status:'crash',out:[],made:[],msg:String(x)}}postMessage({t:'done',r})}`;
+  ready=new Promise((ok,no)=>{
+    const w=W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    const bad=m=>{if(W===w){kill();}no(new Error(m))};
+    w.onmessage=e=>{const d=e.data;if(d.t==='ready')ok();else if(d.t==='load')$$('.load').forEach(x=>x.textContent=` (${(d.n/1e6).toFixed(1)}MB 받음)`);else if(d.t==='fail')bad(d.m);else if(job){const j=job;job=null;clearTimeout(j.timer);j.ok(d.r)}};
+    w.onerror=e=>{e.preventDefault?.();bad(e.message||'load')};
+  });
+  ready.catch(()=>{});
+  return ready;
+}
+function kill(status){W?.terminate();W=null;ready=null;if(job){const j=job;job=null;clearTimeout(j.timer);j.ok({status:status||'stop',out:[],made:[]})}}
+async function py(spec){
+  await boot();
+  if(job)kill('stop'),await boot();
+  return new Promise(ok=>{job={ok,timer:setTimeout(()=>{kill('timeout');boot()},TIMEOUT)};W.postMessage(JSON.stringify(spec))});
+}
+const WHY={SyntaxError:'문법이 맞지 않습니다. 콜론(:), 괄호, 따옴표가 빠지지 않았는지 확인하세요.',IndentationError:'들여쓰기가 맞지 않습니다. 콜론(:) 다음 줄은 네 칸 들여 쓰세요.',TabError:'탭과 빈칸이 섞여 있습니다. 빈칸 네 개로 통일하세요.',NameError:'없는 이름을 사용했습니다. 철자를 확인하고, 변수나 함수를 먼저 만들었는지 보세요.',TypeError:'자료형이 맞지 않습니다. 숫자와 문자열을 섞어 쓰지 않았는지 확인하세요.',ValueError:'값을 처리할 수 없습니다. 숫자로 바꿀 수 있는 값인지 확인하세요.',IndexError:'없는 번호로 값을 꺼냈습니다. 인덱스는 0부터 시작합니다.',KeyError:'딕셔너리에 없는 키입니다. get()을 쓰거나 in으로 먼저 확인하세요.',ZeroDivisionError:'0으로 나눌 수 없습니다.',FileNotFoundError:'파일이 없습니다. 파일 이름을 확인하세요.',AttributeError:'이 자료형에는 없는 기능입니다. 메서드 이름과 자료형을 확인하세요.',ModuleNotFoundError:'모듈을 찾을 수 없습니다. 이름을 확인하세요. 이 사이트에서는 표준 라이브러리만 쓸 수 있습니다.',UnboundLocalError:'함수 안에서 값을 저장하기 전에 변수를 사용했습니다.',RecursionError:'함수가 자기 자신을 너무 많이 불렀습니다.'};
+const errHTML=r=>`<span class="e">${r.line?r.line+'번째 줄 ':''}${esc(r.type)}: ${esc(r.msg)}</span>\n${WHY[r.type]?`<span class="m">${esc(WHY[r.type])}</span>`:''}`;
+const TAIL={much:'출력이 너무 많아 중단했습니다. 반복이 끝나는 조건을 확인하세요.',timeout:'10초가 지나 중단했습니다. 끝나지 않는 반복이 있는지 확인하세요.',stop:'실행을 중지했습니다.',crash:'실행 중 문제가 생겼습니다. 다시 실행해 주세요.'};
+const FAIL='파이썬 실행 환경을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 실행해 주세요. 학교나 회사 네트워크에서 cdn.jsdelivr.net이 막혀 있으면 실행되지 않습니다.';
+
+/* 편집기 */
+const RX=/(#[^\n]*)|([fFrRbB]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|\b(False|None|True|and|as|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|not|or|pass|raise|return|try|while|with|yield)\b|\b(abs|bool|dict|enumerate|float|input|int|len|list|map|max|min|next|open|print|range|reversed|round|set|sorted|str|sum|tuple|type|zip)\b(?=\()|\b(\d+(?:\.\d+)?)\b/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RX)){o+=esc(s.slice(i,m.index));const k='csk fn'[m[1]!=null?0:m[2]!=null?1:m[3]!=null?2:m[4]!=null?4:5];o+=`<span class="${k}">${esc(m[0])}</span>`;i=m.index+m[0].length}return o+esc(s.slice(i))+'\n'};
+const KEYS=['들여쓰기',':','(',')','[',']','"',"'",'=','_','{','}','#'];
+const edHTML=(key,head,check)=>`<div class="ed" data-key="${key}"><div class="tools">${head}<span class="bt"><button class="reset">처음 코드로</button><button class="copy">복사</button>${check?'<button class="check">채점</button>':''}<button class="stop" hidden>중지</button><button class="run">${PLAY}실행</button></span></div><div class="code"><div class="nums" aria-hidden="true"></div><div class="sc"><pre aria-hidden="true"></pre><textarea id="code-${key}" aria-label="파이썬 코드" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><div class="keys">${KEYS.map((k,i)=>`<button data-k="${i}">${esc(k)}</button>`).join('')}</div><div class="out" aria-live="polite" hidden></div><div class="more"></div></div>`;
+function wire(el,base,files){
+  const ta=$('textarea',el),pre=$('pre',el),nums=$('.nums',el),out=$('.out',el),run=$('.run',el),stop=$('.stop',el),key=el.dataset.key;
+  const draw=()=>{pre.innerHTML=paint(ta.value);nums.textContent=ta.value.split('\n').map((_,i)=>i+1).join('\n')};
+  const set=(v,keep)=>{ta.value=v;draw();if(keep){if(v===base)delete store.draft[key];else store.draft[key]=v;save()}};
+  set(store.draft[key]??base);
+  const set2=()=>{draw();if(ta.value===base)delete store.draft[key];else store.draft[key]=ta.value;save()};ta.oninput=set2;
+  const ins=t=>{if(!document.execCommand('insertText',false,t)){ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');set2()}};
+  $$('.keys button',el).forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{ta.focus();const k=KEYS[b.dataset.k];ins(k.length>1?'    ':k)}});
+  let esc1=false;
+  ta.onkeydown=e=>{
+    if(e.isComposing)return;
+    if(e.key==='Escape'){esc1=true;return}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run.click();return}
+    if(e.key==='Tab'&&!esc1){e.preventDefault();
+      const a=ta.selectionStart,b=ta.selectionEnd,s=ta.value.lastIndexOf('\n',a-1)+1;
+      if(e.shiftKey||ta.value.slice(a,b).includes('\n')){
+        const blk=ta.value.slice(s,b),nw=blk.split('\n').map(x=>e.shiftKey?x.replace(/^ {1,4}/,''):x?'    '+x:x).join('\n');
+        if(nw!==blk){ta.setSelectionRange(s,b);nw?ins(nw):ta.setRangeText('',s,b,'end');if(a!==b)ta.setSelectionRange(s,s+nw.length);set2()}
+      }else ins('    ')}
+    else if(e.key==='Enter'){e.preventDefault();const s=ta.value.slice(0,ta.selectionStart).split('\n').pop();ins('\n'+s.match(/^ */)[0]+(/:\s*(#.*)?$/.test(s)?'    ':''))}
+    else if(e.key==='Backspace'&&ta.selectionStart===ta.selectionEnd){const s=ta.value.slice(0,ta.selectionStart).split('\n').pop();if(s&&/^ +$/.test(s)&&s.length%4===0){e.preventDefault();const p=ta.selectionStart;ta.setSelectionRange(p-4,p);if(!document.execCommand('delete')){ta.setRangeText('',p-4,p,'end');set2()}}}
+    esc1=false};
+  const busy=b=>{run.hidden=b;stop.hidden=!b;const c=$('.check',el);if(c)c.disabled=b};
+  const wait=()=>{out.hidden=false;out.innerHTML='<span class="m">파이썬을 준비하고 있습니다. 처음 한 번은 시간이 조금 걸립니다.<span class="load"></span></span>'};
+  let turn=0;
+  async function go(inputs,seed){
+    const me=++turn;busy(true);if(!W||!go.ok)wait();
+    let r;try{await boot();go.ok=true;if(me!==turn)return;out.hidden=false;out.innerHTML='<span class="m">실행 중입니다.</span>';r=await py({code:ta.value,inputs,seed,files})}
+    catch(e){if(me!==turn)return;busy(false);out.hidden=false;out.innerHTML=`<span class="e">${FAIL}</span>`;return}
+    if(me!==turn)return;busy(false);
+    let h='<span class="hd">실행 결과</span>'+r.out.map(([k,t])=>k==='u'?`<span class="u">${esc(t)}</span>`:esc(t)).join('');
+    const nl=()=>{if(!/\n$/.test(h)&&r.out.length)h+='\n'};
+    if(r.status==='error'){nl();h+=errHTML(r)}
+    else if(TAIL[r.status]){nl();h+=`<span class="e">${TAIL[r.status]}</span>`}
+    else if(r.status==='ok'&&!r.out.length&&!r.made.length)h+='<span class="m">출력된 내용이 없습니다. 값을 보려면 print()를 사용하세요.</span>';
+    if(r.status!=='input')for(const [n,t] of r.made){nl();h+=`<span class="hd">저장된 파일: ${esc(n)}</span>${esc(t)}`}
+    out.innerHTML=h;
+    if(r.status==='input'){
+      const f=document.createElement('form');f.innerHTML='<input id="in-'+key+'" aria-label="프로그램에 입력할 값" autocomplete="off" placeholder="값을 입력하고 Enter"><button>입력</button>';out.append(f);
+      f.onsubmit=e=>{e.preventDefault();go([...inputs,$('input',f).value],seed)};$('input',f).focus();
+    }
+    out.scrollTop=r.status==='ok'&&r.made.length?0:out.scrollHeight;
+  }
+  run.onclick=()=>go([],Math.floor(Math.random()*1e9));
+  stop.onclick=()=>{turn++;kill('stop');boot();busy(false);out.innerHTML=`<span class="e">${TAIL.stop}</span>`};
+  $('.reset',el).onclick=()=>{turn++;set(base,true);out.hidden=true;out.innerHTML='';$('.more',el).innerHTML='';busy(false)};
+  $('.copy',el).onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(ta.value);b.textContent='복사했습니다'}catch(x){ta.focus();ta.select();b.textContent='Ctrl+C를 누르세요'}setTimeout(()=>b.textContent='복사',1600)};
+  return{ta,out,busy,wait};
+}
+const norm=s=>s.split('\n').map(x=>x.trimEnd()).join('\n').trim();
+async function grade(ex,code){
+  const plain=code.replace(/#.*/g,'');
+  for(const [i,c] of ex.cases.entries()){
+    const r=await py({code:code+(c.after?'\n'+c.after:''),inputs:c.in||[],files:c.files||ex.files,grade:true,seed:1});
+    let got=norm(r.out.map(x=>x[1]).join(''));if(c.tail)got=norm(got.split('---').pop());
+    const bad=m=>({ok:false,i,c,got,m,r});
+    if(r.status==='error')return bad('실행 중 오류가 발생했습니다.');
+    if(r.status==='input')return bad('input()을 필요한 횟수보다 많이 사용했습니다.');
+    if(r.status!=='ok')return bad(TAIL[r.status]);
+    if(got!==norm(c.out))return bad('출력이 기대한 결과와 다릅니다.');
+  }
+  for(const [rx,msg] of ex.must)if(!new RegExp(rx).test(plain))return{ok:false,m:msg};
+  return{ok:true};
+}
+
+/* 화면 */
+const view=$('#view'),wide=matchMedia('(min-width:960px)');
+const qn=c=>c.quiz.filter((_,k)=>store.quiz[c.id+k]).length,xn=c=>c.ex.filter((_,k)=>store.ex[c.id+k]).length;
+const bar=(v,n)=>`<span class="bar" role="img" aria-label="${n}"><i style="width:${v*100}%"></i></span>`;
+const started=c=>qn(c)+xn(c)>0||c.id===store.last;
+const status=c=>isDone(c)?'완료':started(c)?'학습 중':'시작 전';
+function side(){
+  let s=0;const now=location.hash.slice(1)||'home',cur=id=>id===now?' aria-current="page"':'';
+  $('#side').innerHTML=`<a href="#home"${cur('home')}>학습 목록</a><a href="#playground"${cur('playground')}>자유 연습장</a>`+CH.map((c,i)=>(c.stage!==s?`<h2>${STAGE[s=c.stage]}</h2>`:'')+`<a href="#${c.id}"${cur(c.id)}><span>${i+1}. ${c.title}</span>${isDone(c)?'<small>완료</small>':''}</a>`).join('');
+  $$('#top nav a').forEach(a=>a.hash.slice(1)===now?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+function home(){
+  const n=CH.filter(isDone).length,last=CH.find(c=>c.id===store.last);
+  const c=last&&!isDone(last)?last:CH.find(x=>!isDone(x))||CH[0],i=CH.indexOf(c);
+  const q=c.quiz.findIndex((_,k)=>!store.quiz[c.id+k]),x=c.ex.findIndex((_,k)=>!store.ex[c.id+k]);
+  const todo=n===CH.length?'모든 장을 완료했습니다.':!qn(c)&&!xn(c)?'다음 할 일: 설명 읽고 예제 실행하기':q>=0?`다음 할 일: 확인 퀴즈 ${q+1}번`:`다음 할 일: 연습문제 ${x+1}번`;
+  view.innerHTML=`<div id="home"><div class="lt"><h1>파이썬 기초</h1><p class="sub">${CH.length}개 장, 퀴즈 ${CH.reduce((a,c)=>a+c.quiz.length,0)}문제, 연습문제 ${CH.reduce((a,c)=>a+c.ex.length,0)}문제</p>
+<section class="card"><h2>현재 학습</h2><p class="big">${i+1}. ${c.title}</p><p>${todo}</p><a class="btn main" href="#${c.id}">${last?'이어서 학습':'학습 시작하기'}</a></section>
+<section class="card"><h2>전체 진도</h2><p class="big">${n} / ${CH.length}장</p>${bar(n/CH.length,`${CH.length}개 장 중 ${n}개 완료`)}</section>
+<p class="note">학습 기록과 작성한 코드는 이 브라우저에만 저장됩니다.</p><button id="wipe">학습 기록 지우기</button></div>
+<div><h2 class="ttl">학습 목록</h2><div class="list">${[1,2,3,4].map(s=>{const L=CH.filter(x=>x.stage===s),d=L.filter(isDone).length;return`<details${c.stage===s?' open':''}><summary><b>${STAGE[s]}</b>${bar(d/L.length,`${L.length}개 장 중 ${d}개 완료`)}<span class="ct">${d}/${L.length} 완료</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>${L.map(x=>`<a href="#${x.id}"${x===c?' class="now"':''}><span class="no">${CH.indexOf(x)+1}</span><span class="nm">${x.title}</span><span class="ct">퀴즈 ${qn(x)}/${x.quiz.length}</span><span class="ct">연습문제 ${xn(x)}/${x.ex.length}</span><span class="st${started(x)||isDone(x)?' on':''}">${status(x)}</span></a>`).join('')}</details>`}).join('')}</div></div></div>`;
+  const w=$('#wipe');w.onclick=()=>{if(w.dataset.sure){store={ex:{},quiz:{},draft:{},last:'',v:2};save();show()}else{w.dataset.sure=1;w.textContent='한 번 더 누르면 지워집니다'}};
+}
+const fileHTML=f=>Object.entries(f).map(([n,t])=>`<div class="snip"><div class="sh"><span>준비된 파일 ${esc(n)}</span></div><pre>${esc(t.trim())}</pre></div>`).join('');
+const ARROW=d=>`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M5 12h14M13 6l6 6-6 6':'M19 12H5M11 6l-6 6 6 6'}"/></svg>`;
+function lesson(c){
+  const i=CH.indexOf(c),p=CH[i-1],n=CH[i+1],split=wide.matches;store.last=c.id;save();
+  const E=[];/* 이 장의 모든 코드: 예제와 연습문제 */
+  c.secs.forEach(s=>s.items.forEach(it=>it.py!=null&&E.push({key:`${c.id}-s${hash(it.py)}`,name:`예제 ${it.n+1}`,h:s.h,base:it.py,files:it.files})));
+  c.ex.forEach((e,k)=>E.push({key:`${c.id}-x${k}`,name:`연습문제 ${k+1}`,h:e.t,base:e.start,files:e.files,ex:e,k}));
+  const of=key=>E.find(x=>x.key===key);
+  const slot=x=>split?(x.ex?'':`<div class="snip" data-s="${x.key}"><div class="sh"><span>${x.name}</span><button data-open="${x.key}">코드 창에서 열기</button></div><pre>${paint(x.base)}</pre></div>`):edHTML(x.key,`<span class="lb">${x.name}</span>`,x.ex);
+  const list=(t,a)=>`<${t} class="ls">${a.map(x=>`<li>${md(x)}</li>`).join('')}</${t}>`;
+  const item=it=>it.ol?list('ol',it.ol):it.ul?list('ul',it.ul):it.tip?`<div class="tip"><strong>알아 두기</strong> ${md(it.tip)}</div>`:it.p?`<p>${md(it.p)}</p>`:it.box?`<div class="box">${it.box.map(b=>`<div><span>${esc(b[0])}</span><b>${esc(b[1])}</b>${b[2]?`<span>${esc(b[2])}</span>`:''}</div>`).join('')}</div>`:it.table?`<div class="scroll"><table><thead><tr>${it.table[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${it.table.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:(it.same?'':fileHTML(it.files))+slot(of(`${c.id}-s${hash(it.py)}`));
+  view.innerHTML=`<div class="les"><article class="left" tabindex="0" aria-label="${c.title} 설명"><p class="eye">${STAGE[c.stage]}</p><h1>${i+1}. ${c.title}</h1><p class="lead">${md(c.lead)}</p>
+<nav class="toc" aria-label="이 장의 내용"><b>이 장의 내용</b><ol>${c.secs.map((s,k)=>`<li><button data-go="${k}">${md(s.h)}</button></li>`).join('')}<li><button data-go="q">확인 퀴즈</button></li><li><button data-go="x">연습문제</button></li></ol></nav>
+${c.secs.map((s,k)=>`<section data-sec="${k}"><h2>${md(s.h)}</h2>${s.items.map(item).join('')}</section>`).join('')}
+<section class="warn"><strong>자주 하는 실수</strong><p>${md(c.warn)}</p></section>
+<section data-sec="q"><h2>확인 퀴즈</h2>${c.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${md(q.q)}</p>${q.code?`<pre>${paint(q.code)}</pre>`:''}<div class="opts">${q.o.map(o=>`<button><i></i><span>${esc(o)}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('')}</section>
+<section data-sec="x"><h2>연습문제</h2><p>채점하면 여러 입력값으로 코드를 실행해 확인합니다. <code>input()</code>의 안내 문구는 채점에 포함되지 않습니다.</p>${c.ex.map((e,k)=>`<div class="ex" data-x="${k}"><h3>${k+1}. ${esc(e.t)} <small class="ps"></small></h3><p>${md(e.d)}</p>${fileHTML(e.files)}<div class="row">${split?`<button class="main" data-open="${c.id}-x${k}">코드 창에서 풀기</button>`:''}<button class="hintB" aria-expanded="false">힌트</button><button class="solB" aria-expanded="false">정답 보기</button></div><div class="hint" hidden><p>${md(e.hint)}</p></div><div class="sol" hidden><p>정답 예시입니다. 다른 방법으로 풀어도 됩니다.</p><pre>${paint(e.sol)}</pre></div>${slot(of(`${c.id}-x${k}`))}</div>`).join('')}</section></article>${split?'<div class="right"></div>':''}</div>
+<nav class="foot" aria-label="장 이동"><a class="btn" href="#${p?p.id:'home'}">${ARROW(0)}<span>${p?`이전<em>: ${p.short}</em>`:'학습 목록'}</span></a><span id="prog"></span><a class="btn main" href="#${n?n.id:'playground'}"><span>${n?`다음<em>: ${n.short}</em>`:'자유 연습장'}</span>${ARROW(1)}</a></nav>`;
+  const prog=()=>{$('#prog').innerHTML=`<b>${CH.length}개 장 중 ${i+1}장</b><span>퀴즈 ${qn(c)}/${c.quiz.length}, 연습문제 ${xn(c)}/${c.ex.length}${isDone(c)?' 완료':''}</span>`;$$('.ps').forEach((s,k)=>s.textContent=store.ex[c.id+k]?'통과':'')};prog();
+  const mount=x=>{const el=$(`.ed[data-key="${x.key}"]`),W1=wire(el,x.base,x.files);if(!x.ex)return;
+    const more=$('.more',el),b=$('.check',el),put=h=>{more.innerHTML=`<div class="res">${h}</div>`};
+    b.onclick=async()=>{W1.out.hidden=true;W1.out.innerHTML='';b.disabled=true;put('<p aria-live="polite">채점하고 있습니다. 처음 실행할 때는 준비 시간이 조금 걸립니다.<span class="load"></span></p>');
+      let r;try{r=await grade(x.ex,W1.ta.value)}catch(e){r={ok:false,m:FAIL}}b.disabled=false;if(!el.isConnected)return;
+      if(r.ok){store.ex[c.id+x.k]=1;save();side();prog();put(`<p class="good-t">정답입니다. 검사 ${x.ex.cases.length}개를 모두 통과했습니다.</p>`)}
+      else put(`<p class="bad-t">${md(r.m)}</p>${r.c?`<dl>${r.c.in?`<dt>입력</dt><dd><pre>${esc(r.c.in.join('\n'))}</pre></dd>`:''}<dt>기대한 출력</dt><dd><pre>${esc(r.c.out)}</pre></dd><dt>내 출력</dt><dd><pre>${esc(r.got)||'(없음)'}</pre></dd>${r.r?.status==='error'?`<dt>오류</dt><dd>${r.r.line?r.r.line+'번째 줄 ':''}${esc(r.r.type)}: ${esc(r.r.msg)}<br>${esc(WHY[r.r.type]||'')}</dd>`:''}</dl>`:''}`)}};
+  if(split){
+    const open=(key,focus)=>{if(job)kill('stop');const x=of(key);
+      $('.right').innerHTML=edHTML(key,`<select id="pick" aria-label="코드 고르기">${E.map(y=>`<option value="${y.key}"${y===x?' selected':''}>${y.name}: ${esc(y.h)}</option>`).join('')}</select>`,x.ex);
+      mount(x);boot();$('#pick').onchange=e=>open(e.target.value);
+      $$('[data-open]').forEach(b=>{const on=b.dataset.open===key;b.setAttribute('aria-pressed',on);b.closest('.snip,.ex').classList.toggle('on',on)});
+      if(focus)$('.right textarea').focus({preventScroll:true})};
+    $$('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open,true));open(E[0].key);
+  }else E.forEach(mount);
+  $$('[data-go]').forEach(b=>b.onclick=()=>{const h=$(`[data-sec="${b.dataset.go}"] h2`);h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'})});
+  $$('.ex').forEach(el=>[['.hintB','.hint'],['.solB','.sol']].forEach(([b,t])=>$(b,el).onclick=()=>{const h=$(t,el);h.hidden=!h.hidden;$(b,el).setAttribute('aria-expanded',!h.hidden)}));
+  $$('.q').forEach(el=>{const k=+el.dataset.q,q=c.quiz[k],fb=$('.fb',el),bs=$$('.opts button',el);
+    const mark=j=>{const ok=j===q.a;bs[j].classList.add(ok?'good':'bad');fb.innerHTML=ok?`<span class="good-t">정답입니다.</span> ${md(q.why)}`:'<span class="bad-t">다시 생각해 보세요.</span>';if(ok){bs.forEach(b=>b.disabled=b!==bs[j]);if(!store.quiz[c.id+k]){store.quiz[c.id+k]=1;save();side();prog()}}else bs[j].disabled=true};
+    bs.forEach((b,j)=>b.onclick=()=>mark(j));if(store.quiz[c.id+k])mark(q.a)});
+  boot();
+}
+const SAMPLE=[['빈 화면',''],['구구단','dan = int(input("몇 단? "))\nfor i in range(1, 10):\n    print(f"{dan} x {i} = {dan * i}")'],['가위바위보','import random\n\nchoices = ["가위", "바위", "보"]\nme = input("가위/바위/보: ")\ncom = random.choice(choices)\nprint("컴퓨터:", com)\n\nif me not in choices:\n    print("잘못 입력했습니다.")\nelif me == com:\n    print("비겼습니다.")\nelif (me, com) in [("가위", "보"), ("바위", "가위"), ("보", "바위")]:\n    print("이겼습니다!")\nelse:\n    print("졌습니다.")'],['메모 저장','with open("memo.txt", "w", encoding="utf-8") as f:\n    while True:\n        line = input("메모(끝내려면 빈 줄): ")\n        if line == "":\n            break\n        f.write(line + "\\n")\n\nprint("저장했습니다.")']];
+function play(){
+  view.innerHTML=`<div id="play"><h1>자유 연습장</h1><p>원하는 코드를 자유롭게 작성하고 실행하세요. <code>Ctrl + Enter</code>로도 실행할 수 있습니다.</p><div class="row">${SAMPLE.map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('')}</div>${edHTML('play','<span class="lb">main.py</span>')}<p class="note">작성한 코드는 이 브라우저에 자동 저장됩니다. 예시를 고르면 지금 코드가 바뀌며, <code>Ctrl + Z</code>로 되돌릴 수 있습니다. 표준 라이브러리만 사용할 수 있고, 저장한 파일은 실행할 때마다 새로 만들어집니다.</p></div>`;
+  const E=wire($('.ed'),SAMPLE[1][1],{});
+  $$('[data-s]').forEach(b=>b.onclick=()=>{E.ta.focus();E.ta.select();const v=SAMPLE[b.dataset.s][1];if(!document.execCommand(v?'insertText':'delete',false,v)){E.ta.value=v}E.ta.dispatchEvent(new Event('input'))});
+  boot();
+}
+const menu=o=>{$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',o);$('#menuBtn').textContent=o?'닫기':'메뉴'};
+$('#menuBtn').onclick=()=>menu(!$('#side').classList.contains('open'));
+addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+let first=true;
+function show(){
+  const id=location.hash.slice(1),c=CH.find(x=>x.id===id);
+  if(job)kill('stop');menu(false);document.body.classList.toggle('split',!!c&&wide.matches);
+  c?lesson(c):id==='playground'?play():home();side();
+  document.title=c?`${c.title} - 파이썬 배움터`:'파이썬 배움터';
+  if(!first){scrollTo(0,0);view.focus({preventScroll:true})}first=false;
+}
+addEventListener('hashchange',show);
+wide.addEventListener('change',()=>show());
+show();
+window.__CH=CH;window.__grade=grade;window.__py=py;
+}
+</script>
+</body>
+</html>
