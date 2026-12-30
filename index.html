@@ -22,6 +22,8 @@ button,.btn{font:600 16px/1.2 var(--sans);min-height:44px;padding:8px 18px;borde
 button:hover,.btn:hover{border-color:var(--ink)}button:disabled{cursor:default}
 .main{background:var(--main);border-color:var(--main)}.main:hover{background:var(--fill)}
 :focus-visible{outline:3px solid var(--fill);outline-offset:2px}[tabindex]:focus-visible{outline-offset:-3px}
+/* >= 나 != 를 한 글자로 합쳐 보여 주는 글꼴 기능(합자)을 끕니다 */
+*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"clig" 0,"dlig" 0!important}
 [hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:15px;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -60,7 +62,7 @@ details a:hover{background:#fff}details a.now{background:var(--tint);font-weight
 @media(max-width:600px){#home{padding-top:22px}#home h1{font-size:28px}summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;padding:0 16px;min-height:64px}summary .bar{display:none}details a{grid-template-columns:22px auto 1fr auto;gap:0 10px;padding:9px 16px}.nm{grid-column:2/4}details a .ct{grid-row:2;font-size:14px}details a .ct:nth-of-type(3){grid-column:2}details a .ct:nth-of-type(4){grid-column:3}.st{grid-column:4;grid-row:1}}
 
 .split{height:100%;min-height:520px;display:flex;flex-direction:column}.split #view{flex:1;min-height:0;display:flex;flex-direction:column}
-.les{max-width:820px;margin:auto}.split .les{max-width:none;margin:0;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:minmax(0,1fr)}
+.les{max-width:820px;margin:auto}.split .les{max-width:none;margin:0;flex:1;min-height:0;display:grid;grid-template-columns:calc(var(--l,46)*1%) 14px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .left{padding:28px clamp(16px,3.4vw,40px) 40px;outline-offset:-3px}.split .left{overflow-y:auto}
 .eye{color:var(--acc);font-weight:500;margin:0;font-size:15px}
 .left h1{font-size:clamp(28px,3.4vw,34px);margin-bottom:12px}.lead{font-size:17px}
@@ -88,6 +90,9 @@ pre{margin:0;overflow-x:auto;font:15px/1.7 var(--mono)}.snip pre{padding:14px 16
 @media(max-width:600px){.foot .btn{min-width:0;flex:1}.foot em,#prog{display:none}}
 
 .ed{--k:#ff9d9d;--f:#8fc4ff;--n:#f3c77b;--s:#9ddcae;--c:#aeb7c2;background:var(--code);color:#e8ebef;border-radius:8px;overflow:hidden;margin:12px 0 20px}
+.grip{position:relative;cursor:col-resize;background:#e3e8ec;border-inline:1px solid var(--line);touch-action:none;display:flex;align-items:center;justify-content:center}.grip::before{content:"";width:4px;height:44px;border-radius:2px;background:#8b94a1}.grip::after{content:"";position:absolute;inset:0 -8px}
+.grip:hover,.grip:focus-visible,.drag .grip{background:var(--main)}.grip:hover::before,.grip:focus-visible::before,.drag .grip::before{background:var(--ink)}.grip:focus-visible{outline-offset:-3px}
+.drag,.drag *{cursor:col-resize!important;user-select:none!important;-webkit-user-select:none!important}
 .right{min-height:0}.right .ed{height:100%;margin:0;border-radius:0;display:flex;flex-direction:column}
 .tools{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:6px 8px 6px 16px;background:var(--bar);border-bottom:1px solid #38414c}
 .lb{font-size:15px;color:#c3cad3;font-weight:500}.bt{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
@@ -3331,7 +3336,7 @@ function home(){
 <section class="card"><h2>전체 진도</h2><p class="big">${n} / ${CH.length}장</p>${bar(n/CH.length,`${CH.length}개 장 중 ${n}개 완료`)}</section>
 <p class="note">학습 기록과 작성한 코드는 이 브라우저에만 저장됩니다.</p><button id="wipe">학습 기록 지우기</button></div>
 <div><h2 class="ttl">학습 목록</h2><div class="list">${[1,2,3,4].map(s=>{const L=CH.filter(x=>x.stage===s),d=L.filter(isDone).length;return`<details${c.stage===s?' open':''}><summary><b>${STAGE[s]}</b>${bar(d/L.length,`${L.length}개 장 중 ${d}개 완료`)}<span class="ct">${d}/${L.length} 완료</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>${L.map(x=>`<a href="#${x.id}"${x===c?' class="now"':''}><span class="no">${CH.indexOf(x)+1}</span><span class="nm">${x.title}</span><span class="ct">퀴즈 ${qn(x)}/${x.quiz.length}</span><span class="ct">연습문제 ${xn(x)}/${x.ex.length}</span><span class="st${started(x)||isDone(x)?' on':''}">${status(x)}</span></a>`).join('')}</details>`}).join('')}</div></div></div>`;
-  const w=$('#wipe');w.onclick=()=>{if(w.dataset.sure){store={ex:{},quiz:{},draft:{},last:'',v:2};save();show()}else{w.dataset.sure=1;w.textContent='한 번 더 누르면 지워집니다'}};
+  const w=$('#wipe');w.onclick=()=>{if(w.dataset.sure){store={ex:{},quiz:{},draft:{},last:'',v:2,ratio:store.ratio};save();show()}else{w.dataset.sure=1;w.textContent='한 번 더 누르면 지워집니다'}};
 }
 const fileHTML=f=>Object.entries(f).map(([n,t])=>`<div class="snip"><div class="sh"><span>준비된 파일 ${esc(n)}</span></div><pre>${esc(t.trim())}</pre></div>`).join('');
 const ARROW=d=>`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M5 12h14M13 6l6 6-6 6':'M19 12H5M11 6l-6 6 6 6'}"/></svg>`;
@@ -3349,7 +3354,7 @@ function lesson(c){
 ${c.secs.map((s,k)=>`<section data-sec="${k}"><h2>${md(s.h)}</h2>${s.items.map(item).join('')}</section>`).join('')}
 <section class="warn"><strong>자주 하는 실수</strong><p>${md(c.warn)}</p></section>
 <section data-sec="q"><h2>확인 퀴즈</h2>${c.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${md(q.q)}</p>${q.code?`<pre>${paint(q.code)}</pre>`:''}<div class="opts">${q.o.map(o=>`<button><i></i><span>${esc(o)}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('')}</section>
-<section data-sec="x"><h2>연습문제</h2><p>채점하면 여러 입력값으로 코드를 실행해 확인합니다. <code>input()</code>의 안내 문구는 채점에 포함되지 않습니다.</p>${c.ex.map((e,k)=>`<div class="ex" data-x="${k}"><h3>${k+1}. ${esc(e.t)} <small class="ps"></small></h3><p>${md(e.d)}</p>${fileHTML(e.files)}<div class="row">${split?`<button class="main" data-open="${c.id}-x${k}">코드 창에서 풀기</button>`:''}<button class="hintB" aria-expanded="false">힌트</button><button class="solB" aria-expanded="false">정답 보기</button></div><div class="hint" hidden><p>${md(e.hint)}</p></div><div class="sol" hidden><p>정답 예시입니다. 다른 방법으로 풀어도 됩니다.</p><pre>${paint(e.sol)}</pre></div>${slot(of(`${c.id}-x${k}`))}</div>`).join('')}</section></article>${split?'<div class="right"></div>':''}</div>
+<section data-sec="x"><h2>연습문제</h2><p>채점하면 여러 입력값으로 코드를 실행해 확인합니다. <code>input()</code>의 안내 문구는 채점에 포함되지 않습니다.</p>${c.ex.map((e,k)=>`<div class="ex" data-x="${k}"><h3>${k+1}. ${esc(e.t)} <small class="ps"></small></h3><p>${md(e.d)}</p>${fileHTML(e.files)}<div class="row">${split?`<button class="main" data-open="${c.id}-x${k}">코드 창에서 풀기</button>`:''}<button class="hintB" aria-expanded="false">힌트</button><button class="solB" aria-expanded="false">정답 보기</button></div><div class="hint" hidden><p>${md(e.hint)}</p></div><div class="sol" hidden><p>정답 예시입니다. 다른 방법으로 풀어도 됩니다.</p><pre>${paint(e.sol)}</pre></div>${slot(of(`${c.id}-x${k}`))}</div>`).join('')}</section></article>${split?'<div class="grip" role="separator" aria-orientation="vertical" aria-label="설명과 코드 창의 비율 조절" aria-valuemin="25" aria-valuemax="75" tabindex="0" title="끌어서 비율 조절, 두 번 누르면 처음 비율로"></div><div class="right"></div>':''}</div>
 <nav class="foot" aria-label="장 이동"><a class="btn" href="#${p?p.id:'home'}">${ARROW(0)}<span>${p?`이전<em>: ${p.short}</em>`:'학습 목록'}</span></a><span id="prog"></span><a class="btn main" href="#${n?n.id:'playground'}"><span>${n?`다음<em>: ${n.short}</em>`:'자유 연습장'}</span>${ARROW(1)}</a></nav>`;
   const prog=()=>{$('#prog').innerHTML=`<b>${CH.length}개 장 중 ${i+1}장</b><span>퀴즈 ${qn(c)}/${c.quiz.length}, 연습문제 ${xn(c)}/${c.ex.length}${isDone(c)?' 완료':''}</span>`;$$('.ps').forEach((s,k)=>s.textContent=store.ex[c.id+k]?'통과':'')};prog();
   const mount=x=>{const el=$(`.ed[data-key="${x.key}"]`),W1=wire(el,x.base,x.files);if(!x.ex)return;
@@ -3359,6 +3364,15 @@ ${c.secs.map((s,k)=>`<section data-sec="${k}"><h2>${md(s.h)}</h2>${s.items.map(i
       if(r.ok){store.ex[c.id+x.k]=1;save();side();prog();put(`<p class="good-t">정답입니다. 검사 ${x.ex.cases.length}개를 모두 통과했습니다.</p>`)}
       else put(`<p class="bad-t">${md(r.m)}</p>${r.c?`<dl>${r.c.in?`<dt>입력</dt><dd><pre>${esc(r.c.in.join('\n'))}</pre></dd>`:''}<dt>기대한 출력</dt><dd><pre>${esc(r.c.out)}</pre></dd><dt>내 출력</dt><dd><pre>${esc(r.got)||'(없음)'}</pre></dd>${r.r?.status==='error'?`<dt>오류</dt><dd>${r.r.line?r.r.line+'번째 줄 ':''}${esc(r.r.type)}: ${esc(r.r.msg)}<br>${esc(WHY[r.r.type]||'')}</dd>`:''}</dl>`:''}`)}};
   if(split){
+    const les=$('.les'),grip=$('.grip');
+    const ratio=(v,keep)=>{v=Math.round(Math.min(75,Math.max(25,v))*10)/10;les.style.setProperty('--l',v);grip.setAttribute('aria-valuenow',Math.round(v));if(keep){store.ratio=v;save()}return v};
+    let now=ratio(store.ratio||46);
+    grip.onpointerdown=e=>{if(e.button)return;e.preventDefault();grip.focus({preventScroll:true});grip.setPointerCapture(e.pointerId);document.body.classList.add('drag');
+      const b=les.getBoundingClientRect(),off=e.clientX-grip.getBoundingClientRect().left;
+      grip.onpointermove=m=>{now=ratio((m.clientX-off-b.left)/b.width*100)};
+      grip.onlostpointercapture=()=>{grip.onpointermove=grip.onlostpointercapture=null;document.body.classList.remove('drag');now=ratio(now,true)}};
+    grip.ondblclick=()=>now=ratio(46,true);
+    grip.onkeydown=e=>{const d={ArrowLeft:now-2,ArrowRight:now+2,Home:25,End:75,Enter:46}[e.key];if(d!=null){e.preventDefault();now=ratio(d,true)}};
     const open=(key,focus)=>{if(job)kill('stop');const x=of(key);
       $('.right').innerHTML=edHTML(key,`<select id="pick" aria-label="코드 고르기">${E.map(y=>`<option value="${y.key}"${y===x?' selected':''}>${y.name}: ${esc(y.h)}</option>`).join('')}</select>`,x.ex);
       mount(x);boot();$('#pick').onchange=e=>open(e.target.value);
